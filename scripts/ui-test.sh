@@ -145,9 +145,17 @@ has "TEST-ALARM-1" && ok "alarm visible after saving" || bad "alarm not visible 
 has "$HH:$MM" && ok "alarm time $HH:$MM shown" || bad "alarm time $HH:$MM not shown"
 
 say "--- cloud sync line"
-sleep 8
-dump
-python3 scripts/ui.py texts "$UI_XML" | grep -q "متزامن" && ok "sync reached the cloud" || bad "sync line does not say متزامن"
+SYNCED=0
+for i in 1 2 3 4 5 6; do
+  sleep 5
+  dump || true
+  if python3 scripts/ui.py texts "$UI_XML" | grep -q "متزامن"; then SYNCED=1; break; fi
+done
+if [ "$SYNCED" = 1 ]; then
+  ok "sync reached the cloud"
+else
+  bad "sync line does not say متزامن"
+fi
 shot "05-synced"
 
 say "--- enable switch"
