@@ -1,0 +1,259 @@
+#!/usr/bin/env bash
+# Emulator test for منبه (com.eslam.monbeh).
+#
+# Covers: install, launch, create an alarm through the UI, label, enable switch,
+# edit, delete, the alarm ringing on the alarm audio stream, snooze, dismiss,
+# rescheduling after a reboot, and the Firestore sync line.
+# Every step leaves a screenshot under artifacts/.
+#
+# The script keeps going after a failed check so one report lists every problem.
+set -uo pipefail
+
+PKG="com.eslam.monbeh"
+ACTIVITY="$PKG/.MainActivity"
+ART="${ART_DIR:-artifacts}"
+APK_DIR="${APK_DIR:-apk}"
+UI_XML=/tmp/ui.xml
+FAILURES=0
+
+mkdir -p "$ART"
+
+say() { printf '%s\n' "$*"; }
+ok()  { say "PASS: $*"; }
+bad() { say "FAIL: $*"; FAILURES=$((FAILURES + 1)); }
+
+shot() { adb exec-out screencap -p > "$ART/$1.png"; say "screenshot: $ART/$1.png"; }
+
+dump() {
+  local i
+  for i in 1 2 3; do
+    if adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1 \
+       && adb pull /sdcard/ui.xml "$UI_XML" >/dev/null 2>&1; then
+      return 0
+    fi
+    sleep 1
+  done
+  say "WARN: uiautomator dump failed"
+  return 1
+}
+
+has() { python3 scripts/ui.py find "$1" "$UI_XML" >/dev/null 2>&1; }
+
+tap() {
+  local pos
+  if ! pos=$(python3 scripts/ui.py find "$1" "$UI_XML"); then
+    bad "element not on screen: $1"; return 1
+  fi
+  say "tap '$1' at $pos"
+  adb shell input tap $pos
+  sleep 1
+}
+
+type_into() {
+  local pos
+  if ! pos=$(python3 scripts/ui.py find "$1" "$UI_XML"); then
+    bad "field not on screen: $1"; return 1
+  fi
+  adb shell input tap $pos
+  sleep 1
+  adb shell input text "$2"
+  sleep 1
+  adb shell input keyevent 111
+  sleep 1
+}
+
+apk_path=$(ls "$APK_DIR"/*.apk 2>/dev/null | head -n 1)
+if [ -z "$apk_path" ]; then
+  bad "no APK found in $APK_DIR"; say "RESULT: FAIL"; exit 1
+fi
+say "APK: $apk_path"
+
+adb wait-for-device
+adb shell wm dismiss-keyguard >/dev/null 2>&1 || true
+adb shell input keyevent 82 >/dev/null 2>&1 || true
+
+say "--- install"
+if adb install -r "$apk_path" > "$ART/install.log" 2>&1; then
+  ok "APK installed"
+else
+  bad "adb install failed (see artifacts/install.log)"; cat "$ART/install.log"; say "RESULT: FAIL"; exit 1
+fi
+
+say "--- launch"
+adb shell am force-stop "$PKG" >/dev/null 2>&1
+adb shell am start -n "$ACTIVITY" > "$ART/launch.log" 2>&1
+sleep 6
+shot "01-launch"; dump; python3 scripts/ui.py texts "$UI_XML" > "$ART/01-launch-text.txt" 2>&1
+has "المنبه" && ok "home screen rendered" || bad "home screen did not render"
+has "مفيش منبهات" && ok "empty state shown" || bad "empty state missing"
+
+TARGET=$(( $(date +%H) * 60 + $(date +%M) + 2 ))
+if [ "$TARGET" -ge 1440 ]; then TARGET=$(( TARGET - 1440 )); fi
+HH=$(printf '%02d' $(( TARGET / 60 )))
+MM=$(printf '%02d' $(( TARGET % 60 )))
+say "--- create alarm at $HH:$MM"
+
+tap "منبه جديد" || true
+sleep 1
+shot "02-edit-new"; dump; python3 scripts/ui.py texts "$UI_XML" > "$ART/02-edit-new-text.txt" 2>&1
+has "التكرار" && ok "edit screen opened" || bad "edit screen did not open"
+
+type_into "الساعة" "$HH"
+dump
+type_into "الدقيقة" "$MM"
+dump
+type_into "اسم المنبه" "TEST-ALARM-1"
+dump
+shot "03-edit-filled"
+
+tap "حفظ" || true
+sleep 3
+shot "04-after-save"; dump; python3 scripts/ui.py texts "$UI_XML" > "$ART/04-after-save-text.txt" 2>&1
+has "TEST-ALARM-1" && ok "alarm visible after saving" || bad "alarm not visible after saving"
+has "$HH:$MM" && ok "alarm time $HH:$MM shown" || bad "alarm time $HH:$MM not shown"
+
+say "--- cloud sync line"
+sleep 8
+dump
+python3 scripts/ui.py texts "$UI_XML" | grep -q "متزامن" && ok "sync reached the cloud" || bad "sync line does not say متزامن"
+shot "05-synced"
+
+say "--- enable switch"
+pos=$(python3 scripts/ui.py find-class "Switch" "$UI_XML" || true)
+if [ -n "$pos" ]; then
+  adb shell input tap $pos
+  sleep 2
+  dump; shot "06-switched-off"
+  has "متوقف" && ok "alarm shows as stopped when switched off" || bad "stopped state not shown"
+  pos=$(python3 scripts/ui.py find-class "Switch" "$UI_XML" || true)
+  adb shell input tap $pos
+  sleep 2
+  dump
+  has "متوقف" && bad "alarm still shows stopped after switching back on" || ok "alarm switched back on"
+else
+  bad "switch not found in the row"
+fi
+
+say "--- edit the label"
+tap "TEST-ALARM-1" || true
+sleep 2
+dump
+type_into "اسم المنبه" "TEST-ALARM-2"
+dump
+tap "حفظ" || true
+sleep 3
+dump; shot "07-edited"
+has "TEST-ALARM-2" && ok "edited label saved" || bad "edited label not saved"
+
+say "--- wait for the ring"
+RANG=0
+for i in $(seq 1 40); do
+  sleep 6
+  dump || true
+  if has "إيقاف"; then RANG=1; say "ring appeared after ~$(( i * 6 ))s"; break; fi
+done
+if [ "$RANG" = 1 ]; then ok "full-screen ring screen opened"; else bad "alarm did not ring within 4 minutes"; fi
+shot "08-ringing"
+python3 scripts/ui.py texts "$UI_XML" > "$ART/08-ringing-text.txt" 2>&1
+
+say "--- audio stream check"
+adb shell dumpsys audio > "$ART/audio-during-ring.txt" 2>&1 || true
+if grep -qi "USAGE_ALARM" "$ART/audio-during-ring.txt"; then
+  ok "a player on USAGE_ALARM is registered"
+else
+  bad "no USAGE_ALARM player in dumpsys audio"
+fi
+adb shell dumpsys activity activities > "$ART/activity-during-ring.txt" 2>&1 || true
+grep -q "RingActivity" "$ART/activity-during-ring.txt" && ok "RingActivity is the foreground activity" || bad "RingActivity is not foreground"
+
+say "--- snooze"
+tap "تأجيل" || true
+sleep 4
+shot "09-after-snooze"; dump; python3 scripts/ui.py texts "$UI_XML" > "$ART/09-after-snooze-text.txt" 2>&1
+has "إيقاف" && bad "ring screen still up after snooze" || ok "ring screen closed after snooze"
+adb shell dumpsys alarm > "$ART/alarm-after-snooze.txt" 2>&1 || true
+grep -q "com.eslam.monbeh" "$ART/alarm-after-snooze.txt" && ok "a snooze alarm is scheduled" || bad "no scheduled alarm after snooze"
+
+say "--- wait for the snooze to ring, then dismiss"
+RANG=0
+for i in $(seq 1 30); do
+  sleep 6
+  dump || true
+  if has "إيقاف"; then RANG=1; break; fi
+done
+if [ "$RANG" = 1 ]; then
+  ok "snoozed alarm rang again"
+  shot "10-snooze-rang"
+  tap "إيقاف" || true
+  sleep 4
+  shot "11-after-dismiss"; dump
+  has "إيقاف" && bad "ring screen still up after dismiss" || ok "ring screen closed after dismiss"
+else
+  bad "snoozed alarm did not ring within 3 minutes"
+fi
+
+say "--- reboot rescheduling"
+tap "منبه جديد" || true
+sleep 1
+dump
+TARGET=$(( $(date +%H) * 60 + $(date +%M) + 40 ))
+if [ "$TARGET" -ge 1440 ]; then TARGET=$(( TARGET - 1440 )); fi
+HH2=$(printf '%02d' $(( TARGET / 60 ))); MM2=$(printf '%02d' $(( TARGET % 60 )))
+type_into "الساعة" "$HH2"; dump
+type_into "الدقيقة" "$MM2"; dump
+type_into "اسم المنبه" "TEST-ALARM-3"; dump
+tap "حفظ" || true
+sleep 3
+dump; shot "12-before-reboot"
+has "TEST-ALARM-3" && ok "third alarm created" || bad "third alarm not created"
+adb shell dumpsys alarm > "$ART/alarm-before-reboot.txt" 2>&1 || true
+grep -q "com.eslam.monbeh" "$ART/alarm-before-reboot.txt" && ok "alarm registered with AlarmManager before reboot" || bad "alarm not registered before reboot"
+
+adb reboot >/dev/null 2>&1 || true
+adb wait-for-device
+for i in $(seq 1 60); do
+  BOOTED=$(adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')
+  [ "$BOOTED" = "1" ] && break
+  sleep 3
+done
+say "boot completed after reboot"
+sleep 20
+adb shell wm dismiss-keyguard >/dev/null 2>&1 || true
+adb shell dumpsys alarm > "$ART/alarm-after-reboot.txt" 2>&1 || true
+if grep -q "com.eslam.monbeh" "$ART/alarm-after-reboot.txt"; then
+  ok "alarms are back on the schedule after the reboot"
+else
+  bad "no alarm for the app after the reboot"
+fi
+adb shell am start -n "$ACTIVITY" >/dev/null 2>&1
+sleep 6
+shot "13-after-reboot"; dump; python3 scripts/ui.py texts "$UI_XML" > "$ART/13-after-reboot-text.txt" 2>&1
+has "TEST-ALARM-3" && ok "alarms still listed after the reboot" || bad "alarms missing from the list after the reboot"
+
+say "--- delete an alarm"
+pos=$(python3 scripts/ui.py find "TEST-ALARM-2" "$UI_XML" || true)
+if [ -n "$pos" ]; then
+  adb shell input swipe ${pos% *} ${pos#* } ${pos% *} ${pos#* } 800
+  sleep 2
+  dump
+  if has "تحذف المنبه"; then
+    ok "delete confirmation shown on long press"
+    tap "حذف" || true
+    sleep 3
+    dump; shot "14-after-delete"
+    has "TEST-ALARM-2" && bad "alarm still listed after delete" || ok "alarm deleted"
+  else
+    bad "long press did not open the delete confirmation"
+  fi
+else
+  bad "second alarm not found for the delete test"
+fi
+
+say "--- final state"
+shot "15-final"
+python3 scripts/ui.py texts "$UI_XML" > "$ART/15-final-text.txt" 2>&1
+adb logcat -d -s Monbeh:D > "$ART/logcat.txt" 2>&1 || true
+
+say ""
+say "RESULT: $([ "$FAILURES" -eq 0 ] && echo PASS || echo "FAIL ($FAILURES)")"
+exit $([ "$FAILURES" -eq 0 ] && echo 0 || echo 1)
