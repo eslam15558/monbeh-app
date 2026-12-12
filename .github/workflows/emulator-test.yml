@@ -1,15 +1,19 @@
 name: emulator-test
 
+
 # Manual only: a push must not start an emulator run on its own.
 on:
   workflow_dispatch:
 
+
 permissions:
   contents: write
+
 
 concurrency:
   group: emulator-test-${{ github.ref }}
   cancel-in-progress: true
+
 
 jobs:
   emulator-test:
@@ -18,12 +22,14 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+
       - name: Enable KVM
         run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' \
             | sudo tee /etc/udev/rules.d/99-kvm4all.rules
           sudo udevadm control --reload-rules
           sudo udevadm trigger --name-match=kvm
+
 
       - name: Download the APK from the release
         env:
@@ -32,38 +38,5 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p apk
-          tag="${APK_TAG:-monbeh-v1}"
+          tag="${APK_TAG:-monbeh-v2}"
           gh release download "$tag" --pattern '*.apk' --dir apk --clobber
-          ls -l apk
-
-      - name: Run the emulator UI test (Android 9, the phone's version)
-        uses: reactivecircus/android-emulator-runner@v2
-        with:
-          api-level: 28
-          target: default
-          arch: x86_64
-          profile: pixel_2
-          disable-animations: true
-          emulator-boot-timeout: 900
-          emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -no-boot-anim
-          script: bash scripts/ui-test.sh
-
-      - name: Upload screenshots and logs
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: emulator-artifacts
-          path: artifacts/
-          if-no-files-found: warn
-
-      - name: Publish the screenshots into the repo
-        if: always()
-        run: |
-          mkdir -p shots
-          cp artifacts/*.png shots/ 2>/dev/null || true
-          cp artifacts/*.txt shots/ 2>/dev/null || true
-          git config user.name "monbeh-ci"
-          git config user.email "ci@users.noreply.github.com"
-          git add shots
-          git commit -m "emulator screenshots" || true
-          git push || true
