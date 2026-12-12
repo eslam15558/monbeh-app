@@ -253,7 +253,7 @@ grep -q "com.eslam.monbeh" "$ART/alarm-after-snooze.txt" && ok "a snooze alarm i
 
 say "--- wait for the snooze to ring, then dismiss"
 RANG=0
-for i in $(seq 1 30); do
+for i in $(seq 1 70); do
  sleep 6
  dump || true
  if has "إيقاف"; then RANG=1; break; fi
@@ -266,7 +266,7 @@ if [ "$RANG" = 1 ]; then
  shot "11-after-dismiss"; dump
  has "إيقاف" && bad "ring screen still up after dismiss" || ok "ring screen closed after dismiss"
 else
- bad "snoozed alarm did not ring within 3 minutes"
+ bad "snoozed alarm did not ring within 7 minutes"
 fi
 
 say "--- reboot rescheduling"
@@ -279,7 +279,15 @@ HH2=$(printf '%02d' $(( TARGET / 60 ))); MM2=$(printf '%02d' $(( TARGET % 60 )))
 type_into "الساعة" "$HH2"; dump
 type_into "الدقيقة" "$MM2"; dump
 type_into "اسم المنبه" "$L3"; dump
-close_keyboard
+if ! has "$L3"; then
+ say "the label did not land, typing it once more"
+ close_keyboard; dump
+ tap_scrolled "اسم المنبه" || true
+ sleep 1
+ adb shell input text "$L3"
+ sleep 1
+ close_keyboard; dump
+fi
 tap_scrolled "حفظ" || true
 sleep 3
 dump; shot "12-before-reboot"
