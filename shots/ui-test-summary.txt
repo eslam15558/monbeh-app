@@ -5,7 +5,7 @@ PASS: APK installed
 screenshot: artifacts/01-launch.png
 PASS: home screen rendered
 note: the list already has alarms (the cloud copy), so the empty state is not expected
---- create alarm at 15:03
+--- create alarm at 15:18
 tap 'منبه جديد' at 540 1681
 screenshot: artifacts/02-edit-new.png
 PASS: edit screen opened
@@ -13,7 +13,7 @@ screenshot: artifacts/03-edit-filled.png
 tap 'حفظ' at 540 1697
 screenshot: artifacts/04-after-save.png
 PASS: alarm visible after saving
-PASS: alarm time 15:03 shown
+PASS: alarm time 15:18 shown
 --- cloud sync line
 PASS: sync reached the cloud
 screenshot: artifacts/05-synced.png
@@ -24,12 +24,12 @@ PASS: switch on the new alarm toggled (true -> false)
 PASS: the row shows متوقف while the alarm is off
 PASS: switch toggled back to true
 --- edit the label
-tap 'ALM-150124-1' at 884 1089
+tap 'ALM-151618-1' at 884 1089
 tap 'حفظ' at 540 1570
 screenshot: artifacts/07-edited.png
 PASS: edited label saved
 --- wait for the ring
-ring appeared after ~18s
+ring appeared after ~24s
 PASS: full-screen ring screen opened
 screenshot: artifacts/08-ringing.png
 --- audio stream check
@@ -53,8 +53,8 @@ FAIL: snoozed alarm did not ring within 3 minutes
     مش مسموح
     فتح الإعدادات
     لو المنبه ما رنّش بعد إعادة تشغيل الموبايل، ارجع هنا واسمح بالتشغيل التلقائي للمنبه.
-    15:03
-    ALM-150124-1ALM-150124-2
+    15:18
+    ALM-151618-1ALM-151618-2
     مرة واحدة · متوقف
     OFF
     شغّل المنبه
@@ -63,6 +63,7 @@ FAIL: snoozed alarm did not ring within 3 minutes
     مرة واحدة
     ON
     اقفل المنبه
+    15:46
     منبه جديد
 --- reboot rescheduling
 tap 'منبه جديد' at 540 1681
@@ -80,8 +81,8 @@ FAIL: third alarm not created
     مش مسموح
     فتح الإعدادات
     لو المنبه ما رنّش بعد إعادة تشغيل الموبايل، ارجع هنا واسمح بالتشغيل التلقائي للمنبه.
-    15:03
-    ALM-150124-1ALM-150124-2
+    15:18
+    ALM-151618-1ALM-151618-2
     مرة واحدة · متوقف
     OFF
     شغّل المنبه
@@ -108,8 +109,8 @@ FAIL: alarms missing from the list after the reboot
     مش مسموح
     فتح الإعدادات
     لو المنبه ما رنّش بعد إعادة تشغيل الموبايل، ارجع هنا واسمح بالتشغيل التلقائي للمنبه.
-    15:03
-    ALM-150124-1ALM-150124-2
+    15:18
+    ALM-151618-1ALM-151618-2
     مرة واحدة · متوقف
     OFF
     شغّل المنبه

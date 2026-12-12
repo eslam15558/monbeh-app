@@ -1,5 +1,5 @@
 
-MediaFocusControl dump time: 3:03:05 PM
+MediaFocusControl dump time: 3:18:06 PM
 
 Audio Focus stack entries (last is top of stack):
 
@@ -98,7 +98,7 @@ Audio routes:
   mBluetoothName=null
 
 Other state:
-  mVolumeController=VolumeController(android.os.BinderProxy@fa532a4,mVisible=false)
+  mVolumeController=VolumeController(android.os.BinderProxy@6078a4e,mVisible=false)
   mSafeMediaVolumeState=SAFE_MEDIA_VOLUME_DISABLED
   mSafeMediaVolumeIndex=100
   mSafeUsbMediaVolumeIndex=30
@@ -115,16 +115,16 @@ Other state:
 Audio policies:
 Audio event log: dynamic policy events (logged when command received by AudioService)
 
-PlaybackActivityMonitor dump time: 3:03:05 PM
+PlaybackActivityMonitor dump time: 3:18:06 PM
 
   playback listeners:
- (S)com.android.server.audio.PlaybackActivityMonitor$PlayMonitorClient@d9cb80d
+ (S)com.android.server.audio.PlaybackActivityMonitor$PlayMonitorClient@3add76f
 
 
   players:
   ID:15 -- type:android.media.SoundPool -- u/pid:1000/1962 -- state:idle -- attr:AudioAttributes: usage=USAGE_ASSISTANCE_SONIFICATION content=CONTENT_TYPE_SONIFICATION flags=0x0 tags= bundle=null
-  ID:23 -- type:android.media.SoundPool -- u/pid:10012/2105 -- state:idle -- attr:AudioAttributes: usage=USAGE_ASSISTANCE_SONIFICATION content=CONTENT_TYPE_SONIFICATION flags=0x0 tags= bundle=null
-  ID:31 -- type:android.media.MediaPlayer -- u/pid:10067/2933 -- state:started -- attr:AudioAttributes: usage=USAGE_ALARM content=CONTENT_TYPE_SONIFICATION flags=0x0 tags= bundle=null
+  ID:23 -- type:android.media.SoundPool -- u/pid:10014/2107 -- state:idle -- attr:AudioAttributes: usage=USAGE_ASSISTANCE_SONIFICATION content=CONTENT_TYPE_SONIFICATION flags=0x0 tags= bundle=null
+  ID:31 -- type:android.media.MediaPlayer -- u/pid:10067/2940 -- state:started -- attr:AudioAttributes: usage=USAGE_ALARM content=CONTENT_TYPE_SONIFICATION flags=0x0 tags= bundle=null
 
   ducked players piids:
 
@@ -133,20 +133,20 @@ PlaybackActivityMonitor dump time: 3:03:05 PM
   banned uids:
 
 Audio event log: playback activity as reported through PlayerBase
-12-12 15:01:21:051 new player piid:15 uid/pid:1000/1962 type:android.media.SoundPool attr:AudioAttributes: usage=USAGE_ASSISTANCE_SONIFICATION content=CONTENT_TYPE_SONIFICATION flags=0x0 tags= bundle=null
-12-12 15:01:21:442 new player piid:23 uid/pid:10012/2105 type:android.media.SoundPool attr:AudioAttributes: usage=USAGE_ASSISTANCE_SONIFICATION content=CONTENT_TYPE_SONIFICATION flags=0x0 tags= bundle=null
-12-12 15:01:34:589 player piid:15 state:started
-12-12 15:01:57:015 player piid:15 state:started
-12-12 15:02:21:295 player piid:15 state:started
-12-12 15:02:24:837 player piid:15 state:started
-12-12 15:02:28:182 player piid:15 state:started
-12-12 15:02:38:681 player piid:15 state:started
-12-12 15:03:00:040 new player piid:31 uid/pid:10067/2933 type:android.media.MediaPlayer attr:AudioAttributes: usage=USAGE_UNKNOWN content=CONTENT_TYPE_UNKNOWN flags=0x0 tags= bundle=null
-12-12 15:03:00:040 player piid:31 new AudioAttributes:AudioAttributes: usage=USAGE_ALARM content=CONTENT_TYPE_SONIFICATION flags=0x0 tags= bundle=null
-12-12 15:03:00:060 player piid:31 has OP_PLAY_AUDIO:true in uid:10067
-12-12 15:03:00:082 player piid:31 state:started
+12-12 15:16:14:157 new player piid:15 uid/pid:1000/1962 type:android.media.SoundPool attr:AudioAttributes: usage=USAGE_ASSISTANCE_SONIFICATION content=CONTENT_TYPE_SONIFICATION flags=0x0 tags= bundle=null
+12-12 15:16:14:470 new player piid:23 uid/pid:10014/2107 type:android.media.SoundPool attr:AudioAttributes: usage=USAGE_ASSISTANCE_SONIFICATION content=CONTENT_TYPE_SONIFICATION flags=0x0 tags= bundle=null
+12-12 15:16:28:085 player piid:15 state:started
+12-12 15:16:50:302 player piid:15 state:started
+12-12 15:17:14:728 player piid:15 state:started
+12-12 15:17:18:313 player piid:15 state:started
+12-12 15:17:21:663 player piid:15 state:started
+12-12 15:17:32:234 player piid:15 state:started
+12-12 15:18:00:097 new player piid:31 uid/pid:10067/2940 type:android.media.MediaPlayer attr:AudioAttributes: usage=USAGE_UNKNOWN content=CONTENT_TYPE_UNKNOWN flags=0x0 tags= bundle=null
+12-12 15:18:00:098 player piid:31 new AudioAttributes:AudioAttributes: usage=USAGE_ALARM content=CONTENT_TYPE_SONIFICATION flags=0x0 tags= bundle=null
+12-12 15:18:00:099 player piid:31 has OP_PLAY_AUDIO:true in uid:10067
+12-12 15:18:00:117 player piid:31 state:started
 
-RecordActivityMonitor dump time: 3:03:05 PM
+RecordActivityMonitor dump time: 3:18:06 PM
 
 
 Audio event log: recording activity as reported through AudioSystem.AudioRecordingCallback
@@ -161,24 +161,24 @@ Audio event log: wired/A2DP device connection
 
 
 Audio event log: force use (logged before setForceUse() is executed)
-12-12 15:01:20:727 setForceUse(FOR_SYSTEM, FORCE_NONE) due to AudioService ctor
-12-12 15:01:20:728 setForceUse(FOR_DOCK, FORCE_ANALOG_DOCK) due to readDockAudioSettings
-12-12 15:01:20:728 setForceUse(FOR_ENCODED_SURROUND, FORCE_NONE) due to readPersistedSettings
-12-12 15:01:20:743 setForceUse(FOR_VIBRATE_RINGING, FORCE_NONE) due to muteRingerModeStreams() from u/pid:1000/1962
-12-12 15:01:21:863 setForceUse(FOR_COMMUNICATION, FORCE_NONE) due to resetBluetoothSco
-12-12 15:01:21:864 setForceUse(FOR_RECORD, FORCE_NONE) due to resetBluetoothSco
-12-12 15:01:21:864 setForceUse(FOR_VIBRATE_RINGING, FORCE_NONE) due to muteRingerModeStreams() from u/pid:1000/1962
-12-12 15:01:21:864 setForceUse(FOR_DOCK, FORCE_ANALOG_DOCK) due to readDockAudioSettings
-12-12 15:01:21:865 setForceUse(FOR_ENCODED_SURROUND, FORCE_NONE) due to readPersistedSettings
-12-12 15:01:21:865 setForceUse(FOR_VIBRATE_RINGING, FORCE_NONE) due to muteRingerModeStreams() from u/pid:1000/1962
-12-12 15:01:21:865 setForceUse(FOR_DOCK, FORCE_ANALOG_DOCK) due to readDockAudioSettings
-12-12 15:01:21:865 setForceUse(FOR_DOCK, FORCE_ANALOG_DOCK) due to readDockAudioSettings
-12-12 15:01:21:865 setForceUse(FOR_DOCK, FORCE_ANALOG_DOCK) due to readDockAudioSettings
-12-12 15:01:21:865 setForceUse(FOR_DOCK, FORCE_ANALOG_DOCK) due to readDockAudioSettings
-12-12 15:01:21:865 setForceUse(FOR_DOCK, FORCE_ANALOG_DOCK) due to readDockAudioSettings
-12-12 15:01:21:866 setForceUse(FOR_COMMUNICATION, FORCE_NONE) due to resetBluetoothSco
-12-12 15:01:21:866 setForceUse(FOR_RECORD, FORCE_NONE) due to resetBluetoothSco
-12-12 15:01:21:866 setForceUse(FOR_VIBRATE_RINGING, FORCE_NONE) due to muteRingerModeStreams() from u/pid:1000/1962
+12-12 15:16:13:822 setForceUse(FOR_SYSTEM, FORCE_NONE) due to AudioService ctor
+12-12 15:16:13:823 setForceUse(FOR_DOCK, FORCE_ANALOG_DOCK) due to readDockAudioSettings
+12-12 15:16:13:824 setForceUse(FOR_ENCODED_SURROUND, FORCE_NONE) due to readPersistedSettings
+12-12 15:16:13:836 setForceUse(FOR_VIBRATE_RINGING, FORCE_NONE) due to muteRingerModeStreams() from u/pid:1000/1962
+12-12 15:16:14:826 setForceUse(FOR_COMMUNICATION, FORCE_NONE) due to resetBluetoothSco
+12-12 15:16:14:826 setForceUse(FOR_RECORD, FORCE_NONE) due to resetBluetoothSco
+12-12 15:16:14:827 setForceUse(FOR_VIBRATE_RINGING, FORCE_NONE) due to muteRingerModeStreams() from u/pid:1000/1962
+12-12 15:16:14:827 setForceUse(FOR_DOCK, FORCE_ANALOG_DOCK) due to readDockAudioSettings
+12-12 15:16:14:828 setForceUse(FOR_ENCODED_SURROUND, FORCE_NONE) due to readPersistedSettings
+12-12 15:16:14:828 setForceUse(FOR_VIBRATE_RINGING, FORCE_NONE) due to muteRingerModeStreams() from u/pid:1000/1962
+12-12 15:16:14:828 setForceUse(FOR_DOCK, FORCE_ANALOG_DOCK) due to readDockAudioSettings
+12-12 15:16:14:828 setForceUse(FOR_DOCK, FORCE_ANALOG_DOCK) due to readDockAudioSettings
+12-12 15:16:14:828 setForceUse(FOR_DOCK, FORCE_ANALOG_DOCK) due to readDockAudioSettings
+12-12 15:16:14:828 setForceUse(FOR_DOCK, FORCE_ANALOG_DOCK) due to readDockAudioSettings
+12-12 15:16:14:829 setForceUse(FOR_DOCK, FORCE_ANALOG_DOCK) due to readDockAudioSettings
+12-12 15:16:14:829 setForceUse(FOR_COMMUNICATION, FORCE_NONE) due to resetBluetoothSco
+12-12 15:16:14:829 setForceUse(FOR_RECORD, FORCE_NONE) due to resetBluetoothSco
+12-12 15:16:14:829 setForceUse(FOR_VIBRATE_RINGING, FORCE_NONE) due to muteRingerModeStreams() from u/pid:1000/1962
 
 
 Audio event log: volume changes (logged when command received by AudioService)
