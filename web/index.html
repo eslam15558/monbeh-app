@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>منبه — لوحة التحكم</title>
+<style>
+  :root{--navy:#0f2a4a;--gold:#b8892f;--cream:#f6f3ec;--card:#fff;--ink:#16202b;--muted:#6b7a8a;--line:#e4dfd3;--danger:#b23b32}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--cream);color:var(--ink);font-family:"Segoe UI",Tahoma,Arial,sans-serif}
+  header{background:var(--navy);color:var(--cream);padding:20px 22px}
+  header h1{margin:0;font-size:22px}
+  header p{margin:6px 0 0;font-size:13px;color:#c9d3de}
+  main{max-width:820px;margin:0 auto;padding:18px}
+  .bar{display:flex;gap:10px;align-items:center;margin-bottom:14px}
+  .bar .status{flex:1;font-size:12.5px;color:var(--muted)}
+  button{font:inherit;cursor:pointer;border-radius:12px;border:0;padding:10px 16px}
+  .primary{background:var(--navy);color:var(--cream);font-weight:700}
+  .ghost{background:transparent;color:var(--navy);border:1.5px solid var(--gold)}
+  .danger{background:transparent;color:var(--danger);border:1px solid #e3cfcc}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin-bottom:10px;display:flex;gap:14px;align-items:center}
+  .time{font-size:30px;font-weight:700;color:var(--navy);min-width:96px}
+  .meta{flex:1}
+  .meta .label{font-size:14px}
+  .meta .days{font-size:12px;color:var(--muted);margin-top:3px}
+  .off{opacity:.5}
+  .empty{text-align:center;color:var(--muted);padding:36px 10px}
+  form{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-top:16px}
+  form h2{margin:0 0 12px;font-size:16px}
+  label{display:block;font-size:12.5px;color:var(--muted);margin:10px 0 4px}
+  input[type=time],input[type=text],input[type=email],input[type=password]{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;font:inherit;background:#fbf9f4}
+  .days-row{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+  .day{border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:12.5px;background:#fff;color:var(--ink)}
+  .day[aria-pressed=true]{background:var(--navy);color:var(--cream);border-color:var(--navy)}
+  .row{display:flex;gap:10px;margin-top:14px}
+  .note{font-size:12px;color:var(--muted);margin-top:10px;line-height:1.6}
+  .err{color:var(--danger)}
+  #login{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;max-width:420px;margin:24px auto}
+</style>
+</head>
+<body>
+<header>
+  <h1>منبه — لوحة التحكم</h1>
+  <p>نفس المنبهات اللي على الموبايل. أي تعديل هنا يوصل للموبايل لما يفتح التطبيق أو يتصل بالإنترنت.</p>
+</header>
+<main>
+  <div id="login">
+    <h2 style="margin:0 0 6px;font-size:16px">تسجيل الدخول</h2>
+    <p class="note" style="margin-top:0">بالإيميل والباسورد بتاع حساب المكتب. الباسورد بيتبعت لـGoogle بس، ومش بيتخزن في الصفحة.</p>
+    <label for="email">الإيميل</label>
+    <input type="email" id="email" autocomplete="username">
+    <label for="pass">الباسورد</label>
+    <input type="password" id="pass" autocomplete="current-password">
+    <div class="row"><button class="primary" id="loginBtn">دخول</button></div>
+    <div class="note err" id="loginErr"></div>
+  </div>
+
+  <div id="app" hidden>
+    <div class="bar">
+      <div class="status" id="status">…</div>
+      <button class="primary" id="addBtn">منبه جديد</button>
+      <button class="ghost" id="outBtn">خروج</button>
+    </div>
+    <div id="list"></div>
+
+    <form id="form" hidden>
+      <h2 id="formTitle">منبه جديد</h2>
+      <label for="time">الوقت</label>
+      <input type="time" id="time" required>
+      <label for="label">اسم المنبه (اختياري)</label>
+      <input type="text" id="label" maxlength="60" placeholder="مثال: الشغل">
+      <label>التكرار — من غير أي يوم = مرة واحدة</label>
+      <div class="days-row" id="days"></div>
+      <label><input type="checkbox" id="enabled" checked> المنبه شغال</label>
+      <div class="row">
+        <button type="submit" class="primary">حفظ</button>
+        <button type="button" class="ghost" id="cancelBtn">إلغاء</button>
+        <button type="button" class="danger" id="deleteBtn" hidden>حذف</button>
+      </div>
+      <div class="note" id="formNote"></div>
+    </form>
+  </div>
+</main>
+<script>
+(function () {
+  var CFG = { projectId: 'photo-caption-test', apiKey: 'AIzaSyB2SD5_Vul149t4WHHfs_eJI0gZB7aLlZ4' };
+  var DOCS = 'https://firestore.googleapis.com/v1/projects/' + CFG.projectId + '/databases/(default)/documents';
+  var DAYS = [{bit:0,name:'سبت'},{bit:1,name:'أحد'},{bit:2,name:'اثنين'},{bit:3,name:'ثلاثاء'},{bit:4,name:'أربعاء'},{bit:5,name:'خميس'},{bit:6,name:'جمعة'}];
+  var token = null, tokenExp = 0, refreshTok = null, alarms = [], editing = null, currentDays = 0;
+  var $ = function (id) { return document.getElementById(id); };
+  function setStatus(t, bad) { var s = $('status'); s.textContent = t; s.className = 'status' + (bad ? ' err' : ''); }
+
+  function login(email, pass) {
+    return fetch('https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key=' + CFG.apiKey, {
+      method: 'POST', headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({email: email, password: pass, returnSecureToken: true})
+    }).then(function (r) { return r.json(); }).then(function (j) {
+      if (!j.idToken) throw new Error((j.error && j.error.message) || 'login failed');
+      token = j.idToken; refreshTok = j.refreshToken;
+      tokenExp = Date.now() + (parseInt(j.expiresIn, 10) || 3600) * 1000;
+      return token;
+    });
+  }
+  function refresh() {
+    if (!refreshTok) return Promise.reject(new Error('انتهت الجلسة، سجّل دخول تاني'));
+    return fetch('https://securetoken.googleapis.com/v1/token?key=' + CFG.apiKey, {
+      method: 'POST', headers: {'Content-Type': 'application/x-www-form-urlencoded'},
+      body: 'grant_type=refresh_token&refresh_token=' + encodeURIComponent(refreshTok)
+    }).then(function (r) { return r.json(); }).then(function (j) {
+      if (!j.id_token) throw new Error('انتهت الجلسة، سجّل دخول تاني');
+      token = j.id_token; refreshTok = j.refresh_token;
+      tokenExp = Date.now() + (parseInt(j.expires_in, 10) || 3600) * 1000;
+      return token;
+    });
+  }
+  function auth() {
+    if (token && Date.now() < tokenExp - 60000) return Promise.resolve(token);
+    return refresh();
+  }
+  function api(path, opts) {
+    return auth().then(function (t) {
+      opts = opts || {};
+      opts.headers = Object.assign({'Content-Type': 'application/json', Authorization: 'Bearer ' + t}, opts.headers || {});
+      return fetch(DOCS + path, opts).then(function (r) {
+        return r.text().then(function (text) {
+          if (!r.ok) throw new Error('HTTP ' + r.status + ' ' + text.slice(0, 140));
+          return text ? JSON.parse(text) : {};
+        });
+      });
+    });
+  }
+  function iv(v) { return {integerValue: String(v)}; }
+  function sv(v) { return {stringValue: v == null ? '' : String(v)}; }
+  function bv(v) { return {booleanValue: !!v}; }
+  function rInt(f, k, d) { return f && f[k] && f[k].integerValue != null ? parseInt(f[k].integerValue, 10) : d; }
+  function rStr(f, k, d) { return f && f[k] && f[k].stringValue != null ? f[k].stringValue : d; }
+  function rBool(f, k, d) { return f && f[k] && f[k].booleanValue != null ? f[k].booleanValue : d; }
+  function daysText(days) {
+    if (!days) return 'مرة واحدة';
+    if (days === 127) return 'كل يوم';
+    var out = [];
+    DAYS.forEach(function (d) { if (days & (1 << d.bit)) out.push(d.name); });
+    return out.join('، ');
+  }
+  function load() {
+    setStatus('جارٍ التحميل…');
+    return api('/alarms?pageSize=300').then(function (res) {
+      alarms = (res.documents || []).map(function (doc) {
+        var f = doc.fields || {};
+        return {id: doc.name.split('/').pop(), hour: rInt(f,'hour',7), minute: rInt(f,'minute',0),
+          label: rStr(f,'label',''), days: rInt(f,'days',0), enabled: rBool(f,'enabled',true),
+          sound: rStr(f,'sound',''), updatedAt: rInt(f,'updatedAt',0), deleted: rBool(f,'deleted',false)};
+      }).filter(function (a) { return !a.deleted; })
+        .sort(function (a, b) { return (a.hour * 60 + a.minute) - (b.hour * 60 + b.minute); });
+      render();
+      setStatus('متصل — ' + alarms.length + ' منبه');
+    }).catch(function (e) { setStatus('تعذر الاتصال: ' + e.message, true); });
+  }
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]; }); }
+  function render() {
+    var list = $('list');
+    list.innerHTML = '';
+    if (!alarms.length) { list.innerHTML = '<div class="empty">مفيش منبهات لسه. اضغط «منبه جديد».</div>'; return; }
+    alarms.forEach(function (a) {
+      var card = document.createElement('div');
+      card.className = 'card' + (a.enabled ? '' : ' off');
+      card.innerHTML = '<div class="time">' + pad(a.hour) + ':' + pad(a.minute) + '</div>' +
+        '<div class="meta"><div class="label">' + esc(a.label || 'منبه') + '</div><div class="days">' +
+        daysText(a.days) + (a.enabled ? '' : ' · متوقف') + '</div></div>';
+      var edit = document.createElement('button'); edit.className = 'ghost'; edit.textContent = 'تعديل';
+      edit.onclick = function () { openForm(a); };
+      var toggle = document.createElement('button'); toggle.className = 'ghost';
+      toggle.textContent = a.enabled ? 'إيقاف' : 'تشغيل';
+      toggle.onclick = function () { a.enabled = !a.enabled; a.updatedAt = Date.now(); save(a).then(load); };
+      card.appendChild(edit); card.appendChild(toggle);
+      list.appendChild(card);
+    });
+  }
+  function openForm(a) {
+    editing = a || null;
+    $('form').hidden = false;
+    $('formTitle').textContent = a ? 'تعديل المنبه' : 'منبه جديد';
+    $('time').value = pad(a ? a.hour : 7) + ':' + pad(a ? a.minute : 0);
+    $('label').value = a ? a.label : '';
+    $('enabled').checked = a ? a.enabled : true;
+    $('deleteBtn').hidden = !a;
+    $('formNote').textContent = '';
+    buildDays(a ? a.days : 0);
+  }
+  function buildDays(days) {
+    currentDays = days;
+    var wrap = $('days'); wrap.innerHTML = '';
+    DAYS.forEach(function (d) {
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'day'; b.textContent = d.name;
+      b.setAttribute('aria-pressed', String(!!(days & (1 << d.bit))));
+      b.onclick = function () {
+        currentDays ^= (1 << d.bit);
+        b.setAttribute('aria-pressed', String(!!(currentDays & (1 << d.bit))));
+      };
+      wrap.appendChild(b);
+    });
+  }
+  function save(a) {
+    var fields = {hour: iv(a.hour), minute: iv(a.minute), label: sv(a.label), days: iv(a.days),
+      enabled: bv(a.enabled), sound: sv(a.sound || ''), updatedAt: iv(a.updatedAt || Date.now()),
+      deleted: bv(!!a.deleted), device: sv('web')};
+    return api('/alarms/' + a.id, {method: 'PATCH', body: JSON.stringify({fields: fields})});
+  }
+  $('loginBtn').onclick = function () {
+    $('loginErr').textContent = '';
+    login($('email').value.trim(), $('pass').value).then(function () {
+      $('pass').value = '';
+      $('login').hidden = true; $('app').hidden = false;
+      load();
+    }).catch(function (e) { $('loginErr').textContent = 'تعذر الدخول: ' + e.message; });
+  };
+  $('outBtn').onclick = function () {
+    token = null; refreshTok = null; tokenExp = 0;
+    $('app').hidden = true; $('login').hidden = false;
+  };
+  $('addBtn').onclick = function () { openForm(null); };
+  $('cancelBtn').onclick = function () { $('form').hidden = true; };
+  $('deleteBtn').onclick = function () {
+    if (!editing || !confirm('تحذف المنبه ده؟')) return;
+    var a = editing; a.deleted = true; a.enabled = false; a.updatedAt = Date.now();
+    save(a).then(function () { $('form').hidden = true; return load(); })
+      .catch(function (e) { $('formNote').textContent = 'تعذر الحذف: ' + e.message; });
+  };
+  $('form').onsubmit = function (ev) {
+    ev.preventDefault();
+    var parts = $('time').value.split(':');
+    var a = editing ? editing : {id: 'web-' + Date.now() + '-' + Math.floor(Math.random() * 1e6), sound: ''};
+    a.hour = parseInt(parts[0], 10); a.minute = parseInt(parts[1], 10);
+    a.label = $('label').value.trim(); a.days = currentDays;
+    a.enabled = $('enabled').checked; a.updatedAt = Date.now(); a.deleted = false;
+    save(a).then(function () { $('form').hidden = true; return load(); })
+      .catch(function (e) { $('formNote').textContent = 'تعذر الحفظ: ' + e.message; });
+  };
+})();
+</script>
+</body>
+</html>
