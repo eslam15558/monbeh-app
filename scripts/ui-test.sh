@@ -15,12 +15,23 @@ ART="${ART_DIR:-artifacts}"
 APK_DIR="${APK_DIR:-apk}"
 UI_XML=/tmp/ui.xml
 FAILURES=0
+RUN=$(date +%H%M%S)
+L1="ALM-$RUN-1"
+L2="ALM-$RUN-2"
+L3="ALM-$RUN-3"
 
 mkdir -p "$ART"
+: > "$ART/ui-test-summary.txt"
 
-say() { printf '%s\n' "$*"; }
+say() { printf '%s\n' "$*"; printf '%s\n' "$*" >> "$ART/ui-test-summary.txt"; }
 ok() { say "PASS: $*"; }
-bad() { say "FAIL: $*"; FAILURES=$((FAILURES + 1)); }
+bad() {
+ say "FAIL: $*"
+ FAILURES=$((FAILURES + 1))
+ if [ -f "$UI_XML" ]; then
+  { echo "  what was on screen:"; python3 scripts/ui.py texts "$UI_XML" 2>/dev/null | head -22 | sed 's/^/    /'; } >> "$ART/ui-test-summary.txt"
+ fi
+}
 
 shot() { adb exec-out screencap -p > "$ART/$1.png"; say "screenshot: $ART/$1.png"; }
 
@@ -132,7 +143,7 @@ type_into "الساعة" "$HH"
 dump
 type_into "الدقيقة" "$MM"
 dump
-type_into "اسم المنبه" "TEST-ALARM-1"
+type_into "اسم المنبه" "$L1"
 dump
 shot "03-edit-filled"
 
@@ -141,7 +152,7 @@ dump
 tap_scrolled "حفظ" || true
 sleep 3
 shot "04-after-save"; dump; python3 scripts/ui.py texts "$UI_XML" > "$ART/04-after-save-text.txt" 2>&1
-has "TEST-ALARM-1" && ok "alarm visible after saving" || bad "alarm not visible after saving"
+has "$L1" && ok "alarm visible after saving" || bad "alarm not visible after saving"
 has "$HH:$MM" && ok "alarm time $HH:$MM shown" || bad "alarm time $HH:$MM not shown"
 
 say "--- cloud sync line"
@@ -159,41 +170,54 @@ fi
 shot "05-synced"
 
 say "--- enable switch"
-pos=$(python3 scripts/ui.py find-class "Switch" "$UI_XML" || true)
-if [ -n "$pos" ]; then
+if pos=$(python3 scripts/row.py pos "$L1" "$UI_XML"); then
+ BEFORE=$(python3 scripts/row.py state "$L1" "$UI_XML")
+ say "the new alarm's switch is $BEFORE before the tap"
  adb shell input tap $pos
- OFF=0
+ FLIP=0
  for i in 1 2 3 4 5 6; do
-   sleep 2
-   dump || true
-   if has "متوقف"; then OFF=1; break; fi
+  sleep 2
+  dump || true
+  NOW=$(python3 scripts/row.py state "$L1" "$UI_XML" || true)
+  if [ -n "$NOW" ] && [ "$NOW" != "$BEFORE" ]; then FLIP=1; break; fi
  done
  shot "06-switched-off"
- if [ "$OFF" = 1 ]; then ok "alarm shows as stopped when switched off"; else bad "stopped state not shown"; fi
- pos=$(python3 scripts/ui.py find-class "Switch" "$UI_XML" || true)
- [ -n "$pos" ] && adb shell input tap $pos
- ON=0
- for i in 1 2 3 4 5 6; do
+ if [ "$FLIP" = 1 ]; then ok "switch on the new alarm toggled ($BEFORE -> $NOW)"; else bad "switch on the new alarm did not toggle (still $BEFORE)"; fi
+ if [ "$BEFORE" = "true" ]; then
+  has "متوقف" && ok "the row shows متوقف while the alarm is off" || bad "the row does not show متوقف while off"
+ else
+  has "متوقف" && bad "the row still shows متوقف after switching on" || ok "the row no longer shows متوقف"
+ fi
+ # put it back the way it was
+ pos=$(python3 scripts/row.py pos "$L1" "$UI_XML" || true)
+ if [ -n "$pos" ]; then
+  adb shell input tap $pos
+  BACK=0
+  for i in 1 2 3 4 5 6; do
    sleep 2
    dump || true
-   if ! has "متوقف"; then ON=1; break; fi
- done
- if [ "$ON" = 1 ]; then ok "alarm switched back on"; else bad "alarm still shows stopped after switching back on"; fi
+   NOW2=$(python3 scripts/row.py state "$L1" "$UI_XML" || true)
+   if [ "$NOW2" = "$BEFORE" ]; then BACK=1; break; fi
+  done
+  if [ "$BACK" = 1 ]; then ok "switch toggled back to $BEFORE"; else bad "switch did not toggle back (now $NOW2)"; fi
+ else
+  bad "the switch is not on screen for the second tap"
+ fi
 else
- bad "switch not found in the row"
+ bad "no switch found on the new alarm's row"
 fi
 
 say "--- edit the label"
-tap "TEST-ALARM-1" || true
+tap "$L1" || true
 sleep 2
 dump
-type_into "اسم المنبه" "TEST-ALARM-2"
+type_into "اسم المنبه" "$L2"
 dump
 close_keyboard
 tap_scrolled "حفظ" || true
 sleep 3
 dump; shot "07-edited"
-has "TEST-ALARM-2" && ok "edited label saved" || bad "edited label not saved"
+has "$L2" && ok "edited label saved" || bad "edited label not saved"
 
 say "--- wait for the ring"
 RANG=0
@@ -254,12 +278,12 @@ if [ "$TARGET" -ge 1440 ]; then TARGET=$(( TARGET - 1440 )); fi
 HH2=$(printf '%02d' $(( TARGET / 60 ))); MM2=$(printf '%02d' $(( TARGET % 60 )))
 type_into "الساعة" "$HH2"; dump
 type_into "الدقيقة" "$MM2"; dump
-type_into "اسم المنبه" "TEST-ALARM-3"; dump
+type_into "اسم المنبه" "$L3"; dump
 close_keyboard
 tap_scrolled "حفظ" || true
 sleep 3
 dump; shot "12-before-reboot"
-has "TEST-ALARM-3" && ok "third alarm created" || bad "third alarm not created"
+has "$L3" && ok "third alarm created" || bad "third alarm not created"
 adb shell dumpsys alarm > "$ART/alarm-before-reboot.txt" 2>&1 || true
 grep -q "com.eslam.monbeh" "$ART/alarm-before-reboot.txt" && ok "alarm registered with AlarmManager before reboot" || bad "alarm not registered before reboot"
 
@@ -282,10 +306,10 @@ fi
 adb shell am start -n "$ACTIVITY" >/dev/null 2>&1
 sleep 6
 shot "13-after-reboot"; dump; python3 scripts/ui.py texts "$UI_XML" > "$ART/13-after-reboot-text.txt" 2>&1
-has "TEST-ALARM-3" && ok "alarms still listed after the reboot" || bad "alarms missing from the list after the reboot"
+has "$L3" && ok "alarms still listed after the reboot" || bad "alarms missing from the list after the reboot"
 
 say "--- delete an alarm"
-pos=$(python3 scripts/ui.py find "TEST-ALARM-2" "$UI_XML" || true)
+pos=$(python3 scripts/ui.py find "$L2" "$UI_XML" || true)
 if [ -n "$pos" ]; then
  adb shell input swipe ${pos% *} ${pos#* } ${pos% *} ${pos#* } 800
  sleep 2
@@ -295,7 +319,7 @@ if [ -n "$pos" ]; then
  tap "حذف" || true
  sleep 3
  dump; shot "14-after-delete"
- has "TEST-ALARM-2" && bad "alarm still listed after delete" || ok "alarm deleted"
+ has "$L2" && bad "alarm still listed after delete" || ok "alarm deleted"
  else
  bad "long press did not open the delete confirmation"
  fi
