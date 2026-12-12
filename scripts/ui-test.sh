@@ -19,78 +19,78 @@ FAILURES=0
 mkdir -p "$ART"
 
 say() { printf '%s\n' "$*"; }
-ok()  { say "PASS: $*"; }
+ok() { say "PASS: $*"; }
 bad() { say "FAIL: $*"; FAILURES=$((FAILURES + 1)); }
 
 shot() { adb exec-out screencap -p > "$ART/$1.png"; say "screenshot: $ART/$1.png"; }
 
 dump() {
-  local i
-  for i in 1 2 3; do
-    if adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1 \
-       && adb pull /sdcard/ui.xml "$UI_XML" >/dev/null 2>&1; then
-      return 0
-    fi
-    sleep 1
-  done
-  say "WARN: uiautomator dump failed"
-  return 1
+ local i
+ for i in 1 2 3; do
+ if adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1 \
+ && adb pull /sdcard/ui.xml "$UI_XML" >/dev/null 2>&1; then
+ return 0
+ fi
+ sleep 1
+ done
+ say "WARN: uiautomator dump failed"
+ return 1
 }
 
 has() { python3 scripts/ui.py find "$1" "$UI_XML" >/dev/null 2>&1; }
 
 tap() {
-  local pos
-  if ! pos=$(python3 scripts/ui.py find "$1" "$UI_XML"); then
-    bad "element not on screen: $1"; return 1
-  fi
-  say "tap '$1' at $pos"
-  adb shell input tap $pos
-  sleep 1
+ local pos
+ if ! pos=$(python3 scripts/ui.py find "$1" "$UI_XML"); then
+ bad "element not on screen: $1"; return 1
+ fi
+ say "tap '$1' at $pos"
+ adb shell input tap $pos
+ sleep 1
 }
 
 close_keyboard() {
-  if adb shell dumpsys input_method 2>/dev/null | grep -q "mInputShown=true"; then
-    adb shell input keyevent 4
-    sleep 1
-  fi
+ if adb shell dumpsys input_method 2>/dev/null | grep -q "mInputShown=true"; then
+ adb shell input keyevent 4
+ sleep 1
+ fi
 }
 
 type_into() {
-  local pos
-  if ! pos=$(python3 scripts/ui.py find-input "$1" "$UI_XML"); then
-    bad "field not on screen: $1"; return 1
-  fi
-  adb shell input tap $pos
-  sleep 1
-  adb shell input text "$2"
-  sleep 1
-  close_keyboard
-  sleep 1
+ local pos
+ if ! pos=$(python3 scripts/ui.py find-input "$1" "$UI_XML"); then
+ bad "field not on screen: $1"; return 1
+ fi
+ adb shell input tap $pos
+ sleep 1
+ adb shell input text "$2"
+ sleep 1
+ close_keyboard
+ sleep 1
 }
 
 # Scrolls the form until the label is on screen, then taps it. The save button
 # and the ring buttons can sit below the fold on a 1080x1920 screen.
 tap_scrolled() {
-  local i pos
-  for i in 1 2 3 4 5; do
-    if pos=$(python3 scripts/ui.py find "$1" "$UI_XML"); then
-      say "tap '$1' at $pos"
-      adb shell input tap $pos
-      sleep 1
-      return 0
-    fi
-    adb shell input swipe 540 1400 540 600 300
-    sleep 1
-    dump
-  done
-  bad "element not on screen after scrolling: $1"
-  return 1
+ local i pos
+ for i in 1 2 3 4 5; do
+ if pos=$(python3 scripts/ui.py find "$1" "$UI_XML"); then
+ say "tap '$1' at $pos"
+ adb shell input tap $pos
+ sleep 1
+ return 0
+ fi
+ adb shell input swipe 540 1400 540 600 300
+ sleep 1
+ dump
+ done
+ bad "element not on screen after scrolling: $1"
+ return 1
 }
 
 apk_path=$(ls "$APK_DIR"/*.apk 2>/dev/null | head -n 1)
 if [ -z "$apk_path" ]; then
-  bad "no APK found in $APK_DIR"; say "RESULT: FAIL"; exit 1
+ bad "no APK found in $APK_DIR"; say "RESULT: FAIL"; exit 1
 fi
 say "APK: $apk_path"
 
@@ -100,9 +100,9 @@ adb shell input keyevent 82 >/dev/null 2>&1 || true
 
 say "--- install"
 if adb install -r "$apk_path" > "$ART/install.log" 2>&1; then
-  ok "APK installed"
+ ok "APK installed"
 else
-  bad "adb install failed (see artifacts/install.log)"; cat "$ART/install.log"; say "RESULT: FAIL"; exit 1
+ bad "adb install failed (see artifacts/install.log)"; cat "$ART/install.log"; say "RESULT: FAIL"; exit 1
 fi
 
 say "--- launch"
@@ -112,9 +112,9 @@ sleep 6
 shot "01-launch"; dump; python3 scripts/ui.py texts "$UI_XML" > "$ART/01-launch-text.txt" 2>&1
 has "المنبه" && ok "home screen rendered" || bad "home screen did not render"
 if has "مفيش منبهات"; then
-  ok "empty state shown"
+ ok "empty state shown"
 else
-  say "note: the list already has alarms (the cloud copy), so the empty state is not expected"
+ say "note: the list already has alarms (the cloud copy), so the empty state is not expected"
 fi
 
 TARGET=$(( $(date +%H) * 60 + $(date +%M) + 2 ))
@@ -147,31 +147,40 @@ has "$HH:$MM" && ok "alarm time $HH:$MM shown" || bad "alarm time $HH:$MM not sh
 say "--- cloud sync line"
 SYNCED=0
 for i in 1 2 3 4 5 6; do
-  sleep 5
-  dump || true
-  if python3 scripts/ui.py texts "$UI_XML" | grep -q "متزامن"; then SYNCED=1; break; fi
+ sleep 5
+ dump || true
+ if python3 scripts/ui.py texts "$UI_XML" | grep -q "متزامن"; then SYNCED=1; break; fi
 done
 if [ "$SYNCED" = 1 ]; then
-  ok "sync reached the cloud"
+ ok "sync reached the cloud"
 else
-  bad "sync line does not say متزامن"
+ bad "sync line does not say متزامن"
 fi
 shot "05-synced"
 
 say "--- enable switch"
 pos=$(python3 scripts/ui.py find-class "Switch" "$UI_XML" || true)
 if [ -n "$pos" ]; then
-  adb shell input tap $pos
-  sleep 2
-  dump; shot "06-switched-off"
-  has "متوقف" && ok "alarm shows as stopped when switched off" || bad "stopped state not shown"
-  pos=$(python3 scripts/ui.py find-class "Switch" "$UI_XML" || true)
-  adb shell input tap $pos
-  sleep 2
-  dump
-  has "متوقف" && bad "alarm still shows stopped after switching back on" || ok "alarm switched back on"
+ adb shell input tap $pos
+ OFF=0
+ for i in 1 2 3 4 5 6; do
+   sleep 2
+   dump || true
+   if has "متوقف"; then OFF=1; break; fi
+ done
+ shot "06-switched-off"
+ if [ "$OFF" = 1 ]; then ok "alarm shows as stopped when switched off"; else bad "stopped state not shown"; fi
+ pos=$(python3 scripts/ui.py find-class "Switch" "$UI_XML" || true)
+ [ -n "$pos" ] && adb shell input tap $pos
+ ON=0
+ for i in 1 2 3 4 5 6; do
+   sleep 2
+   dump || true
+   if ! has "متوقف"; then ON=1; break; fi
+ done
+ if [ "$ON" = 1 ]; then ok "alarm switched back on"; else bad "alarm still shows stopped after switching back on"; fi
 else
-  bad "switch not found in the row"
+ bad "switch not found in the row"
 fi
 
 say "--- edit the label"
@@ -189,9 +198,9 @@ has "TEST-ALARM-2" && ok "edited label saved" || bad "edited label not saved"
 say "--- wait for the ring"
 RANG=0
 for i in $(seq 1 40); do
-  sleep 6
-  dump || true
-  if has "إيقاف"; then RANG=1; say "ring appeared after ~$(( i * 6 ))s"; break; fi
+ sleep 6
+ dump || true
+ if has "إيقاف"; then RANG=1; say "ring appeared after ~$(( i * 6 ))s"; break; fi
 done
 if [ "$RANG" = 1 ]; then ok "full-screen ring screen opened"; else bad "alarm did not ring within 4 minutes"; fi
 shot "08-ringing"
@@ -201,11 +210,11 @@ say "--- audio stream check"
 adb shell dumpsys audio > "$ART/audio-during-ring.txt" 2>&1 || true
 adb logcat -d -s Monbeh:D > "$ART/logcat-ring.txt" 2>&1 || true
 if grep -qi "USAGE_ALARM" "$ART/audio-during-ring.txt"; then
-  ok "a player on USAGE_ALARM is registered"
+ ok "a player on USAGE_ALARM is registered"
 elif grep -q "ring start usage=ALARM" "$ART/logcat-ring.txt"; then
-  ok "the ring service started the tone on the ALARM stream (see logcat-ring.txt)"
+ ok "the ring service started the tone on the ALARM stream (see logcat-ring.txt)"
 else
-  bad "no evidence of an ALARM stream player"
+ bad "no evidence of an ALARM stream player"
 fi
 adb shell dumpsys activity activities > "$ART/activity-during-ring.txt" 2>&1 || true
 grep -q "RingActivity" "$ART/activity-during-ring.txt" && ok "RingActivity is the foreground activity" || bad "RingActivity is not foreground"
@@ -221,19 +230,19 @@ grep -q "com.eslam.monbeh" "$ART/alarm-after-snooze.txt" && ok "a snooze alarm i
 say "--- wait for the snooze to ring, then dismiss"
 RANG=0
 for i in $(seq 1 30); do
-  sleep 6
-  dump || true
-  if has "إيقاف"; then RANG=1; break; fi
+ sleep 6
+ dump || true
+ if has "إيقاف"; then RANG=1; break; fi
 done
 if [ "$RANG" = 1 ]; then
-  ok "snoozed alarm rang again"
-  shot "10-snooze-rang"
-  tap_scrolled "إيقاف" || true
-  sleep 4
-  shot "11-after-dismiss"; dump
-  has "إيقاف" && bad "ring screen still up after dismiss" || ok "ring screen closed after dismiss"
+ ok "snoozed alarm rang again"
+ shot "10-snooze-rang"
+ tap_scrolled "إيقاف" || true
+ sleep 4
+ shot "11-after-dismiss"; dump
+ has "إيقاف" && bad "ring screen still up after dismiss" || ok "ring screen closed after dismiss"
 else
-  bad "snoozed alarm did not ring within 3 minutes"
+ bad "snoozed alarm did not ring within 3 minutes"
 fi
 
 say "--- reboot rescheduling"
@@ -257,18 +266,18 @@ grep -q "com.eslam.monbeh" "$ART/alarm-before-reboot.txt" && ok "alarm registere
 adb reboot >/dev/null 2>&1 || true
 adb wait-for-device
 for i in $(seq 1 60); do
-  BOOTED=$(adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')
-  [ "$BOOTED" = "1" ] && break
-  sleep 3
+ BOOTED=$(adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')
+ [ "$BOOTED" = "1" ] && break
+ sleep 3
 done
 say "boot completed after reboot"
 sleep 20
 adb shell wm dismiss-keyguard >/dev/null 2>&1 || true
 adb shell dumpsys alarm > "$ART/alarm-after-reboot.txt" 2>&1 || true
 if grep -q "com.eslam.monbeh" "$ART/alarm-after-reboot.txt"; then
-  ok "alarms are back on the schedule after the reboot"
+ ok "alarms are back on the schedule after the reboot"
 else
-  bad "no alarm for the app after the reboot"
+ bad "no alarm for the app after the reboot"
 fi
 adb shell am start -n "$ACTIVITY" >/dev/null 2>&1
 sleep 6
@@ -278,31 +287,31 @@ has "TEST-ALARM-3" && ok "alarms still listed after the reboot" || bad "alarms m
 say "--- delete an alarm"
 pos=$(python3 scripts/ui.py find "TEST-ALARM-2" "$UI_XML" || true)
 if [ -n "$pos" ]; then
-  adb shell input swipe ${pos% *} ${pos#* } ${pos% *} ${pos#* } 800
-  sleep 2
-  dump
-  if has "تحذف المنبه"; then
-    ok "delete confirmation shown on long press"
-    tap "حذف" || true
-    sleep 3
-    dump; shot "14-after-delete"
-    has "TEST-ALARM-2" && bad "alarm still listed after delete" || ok "alarm deleted"
-  else
-    bad "long press did not open the delete confirmation"
-  fi
+ adb shell input swipe ${pos% *} ${pos#* } ${pos% *} ${pos#* } 800
+ sleep 2
+ dump
+ if has "تحذف المنبه"; then
+ ok "delete confirmation shown on long press"
+ tap "حذف" || true
+ sleep 3
+ dump; shot "14-after-delete"
+ has "TEST-ALARM-2" && bad "alarm still listed after delete" || ok "alarm deleted"
+ else
+ bad "long press did not open the delete confirmation"
+ fi
 else
-  bad "second alarm not found for the delete test"
+ bad "second alarm not found for the delete test"
 fi
 
 say "--- screen dumps for the report"
 for f in "$ART"/0*-text.txt "$ART"/1*-text.txt; do
-  [ -f "$f" ] || continue
-  say "== $f"
-  head -20 "$f"
+ [ -f "$f" ] || continue
+ say "== $f"
+ head -20 "$f"
 done
 if [ -f "$ART/logcat-ring.txt" ]; then
-  say "== logcat (Monbeh)"
-  head -20 "$ART/logcat-ring.txt"
+ say "== logcat (Monbeh)"
+ head -20 "$ART/logcat-ring.txt"
 fi
 
 say "--- final state"
