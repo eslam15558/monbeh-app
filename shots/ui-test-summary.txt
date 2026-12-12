@@ -5,7 +5,7 @@ PASS: APK installed
 screenshot: artifacts/01-launch.png
 PASS: home screen rendered
 note: the list already has alarms (the cloud copy), so the empty state is not expected
---- create alarm at 15:18
+--- create alarm at 15:28
 tap 'منبه جديد' at 540 1681
 screenshot: artifacts/02-edit-new.png
 PASS: edit screen opened
@@ -13,7 +13,7 @@ screenshot: artifacts/03-edit-filled.png
 tap 'حفظ' at 540 1697
 screenshot: artifacts/04-after-save.png
 PASS: alarm visible after saving
-PASS: alarm time 15:18 shown
+PASS: alarm time 15:28 shown
 --- cloud sync line
 PASS: sync reached the cloud
 screenshot: artifacts/05-synced.png
@@ -24,12 +24,24 @@ PASS: switch on the new alarm toggled (true -> false)
 PASS: the row shows متوقف while the alarm is off
 PASS: switch toggled back to true
 --- edit the label
-tap 'ALM-151618-1' at 884 1089
-tap 'حفظ' at 540 1570
+tap 'ALM-152650-1' at 884 1089
+FAIL: element not on screen after scrolling: حفظ
+  what was on screen:
+    المنبه بيرن
+    15:28
+    ALM-152650-1
+    تأجيل 5 دقائق
+    إيقاف
 screenshot: artifacts/07-edited.png
-PASS: edited label saved
+FAIL: edited label not saved
+  what was on screen:
+    المنبه بيرن
+    15:28
+    ALM-152650-1
+    تأجيل 5 دقائق
+    إيقاف
 --- wait for the ring
-ring appeared after ~24s
+ring appeared after ~6s
 PASS: full-screen ring screen opened
 screenshot: artifacts/08-ringing.png
 --- audio stream check
@@ -41,39 +53,43 @@ screenshot: artifacts/09-after-snooze.png
 PASS: ring screen closed after snooze
 PASS: a snooze alarm is scheduled
 --- wait for the snooze to ring, then dismiss
-FAIL: snoozed alarm did not ring within 3 minutes
-  what was on screen:
-    المنبه
-    الإعدادات
-    المنبه الجاي: 15:32 · النهاردة
-    متزامن مع السحابة
-    صلاحيات هواوي المطلوبة
-    عشان المنبه يرن في وقته حتى لو الشاشة مقفولة أو الموبايل مرتاح.
-    تجاهل تحسين البطارية
-    مش مسموح
-    فتح الإعدادات
-    لو المنبه ما رنّش بعد إعادة تشغيل الموبايل، ارجع هنا واسمح بالتشغيل التلقائي للمنبه.
-    15:18
-    ALM-151618-1ALM-151618-2
-    مرة واحدة · متوقف
-    OFF
-    شغّل المنبه
-    15:32
-    TEST-ALARM-3
-    مرة واحدة
-    ON
-    اقفل المنبه
-    15:46
-    منبه جديد
+PASS: snoozed alarm rang again
+screenshot: artifacts/10-snooze-rang.png
+tap 'إيقاف' at 540 1628
+screenshot: artifacts/11-after-dismiss.png
+PASS: ring screen closed after dismiss
 --- reboot rescheduling
-tap 'منبه جديد' at 540 1681
-tap 'حفظ' at 540 1697
+FAIL: element not on screen: منبه جديد
+  what was on screen:
+    رجوع
+    تعديل المنبه
+    15
+    الساعة
+    ▼
+    ▲
+    28
+    الدقيقة
+    ▼
+    ▲
+    التكرار
+    سبت
+    أحد
+    اثنين
+    ثلاثاء
+    أربعاء
+    خميس
+    جمعة
+    من غير أي يوم = مرة واحدة بس
+    اسم المنبه (اختياري)
+    ALM-152650-1ALM-152650-2
+    اسم المنبه (اختياري)
+tap 'حفظ' at 540 1570
 screenshot: artifacts/12-before-reboot.png
 FAIL: third alarm not created
   what was on screen:
     المنبه
     الإعدادات
-    المنبه الجاي: 15:32 · النهاردة
+    المنبه الجاي: 15:46 · النهاردة
     بيزامن…
     صلاحيات هواوي المطلوبة
     عشان المنبه يرن في وقته حتى لو الشاشة مقفولة أو الموبايل مرتاح.
@@ -81,17 +97,17 @@ FAIL: third alarm not created
     مش مسموح
     فتح الإعدادات
     لو المنبه ما رنّش بعد إعادة تشغيل الموبايل، ارجع هنا واسمح بالتشغيل التلقائي للمنبه.
-    15:18
-    ALM-151618-1ALM-151618-2
+    15:32
+    TEST-ALARM-3
     مرة واحدة · متوقف
     OFF
     شغّل المنبه
-    15:32
-    TEST-ALARM-3
+    15:46
+    ALM-150124-3
     مرة واحدة
     ON
     اقفل المنبه
-    15:46
+    16:01
     منبه جديد
 PASS: alarm registered with AlarmManager before reboot
 boot completed after reboot
@@ -101,7 +117,7 @@ FAIL: alarms missing from the list after the reboot
   what was on screen:
     المنبه
     الإعدادات
-    المنبه الجاي: 15:32 · النهاردة
+    المنبه الجاي: 15:46 · النهاردة
     متزامن مع السحابة
     صلاحيات هواوي المطلوبة
     عشان المنبه يرن في وقته حتى لو الشاشة مقفولة أو الموبايل مرتاح.
@@ -109,23 +125,43 @@ FAIL: alarms missing from the list after the reboot
     مش مسموح
     فتح الإعدادات
     لو المنبه ما رنّش بعد إعادة تشغيل الموبايل، ارجع هنا واسمح بالتشغيل التلقائي للمنبه.
-    15:18
-    ALM-151618-1ALM-151618-2
+    15:32
+    TEST-ALARM-3
     مرة واحدة · متوقف
     OFF
     شغّل المنبه
-    15:32
-    TEST-ALARM-3
+    15:46
+    ALM-150124-3
     مرة واحدة
     ON
     اقفل المنبه
-    15:46
+    16:01
     منبه جديد
 --- delete an alarm
-PASS: delete confirmation shown on long press
-tap 'حذف' at 894 991
-screenshot: artifacts/14-after-delete.png
-PASS: alarm deleted
+FAIL: second alarm not found for the delete test
+  what was on screen:
+    المنبه
+    الإعدادات
+    المنبه الجاي: 15:46 · النهاردة
+    متزامن مع السحابة
+    صلاحيات هواوي المطلوبة
+    عشان المنبه يرن في وقته حتى لو الشاشة مقفولة أو الموبايل مرتاح.
+    تجاهل تحسين البطارية
+    مش مسموح
+    فتح الإعدادات
+    لو المنبه ما رنّش بعد إعادة تشغيل الموبايل، ارجع هنا واسمح بالتشغيل التلقائي للمنبه.
+    15:32
+    TEST-ALARM-3
+    مرة واحدة · متوقف
+    OFF
+    شغّل المنبه
+    15:46
+    ALM-150124-3
+    مرة واحدة
+    ON
+    اقفل المنبه
+    16:01
+    منبه جديد
 --- screen dumps for the report
 == artifacts/01-launch-text.txt
 == artifacts/02-edit-new-text.txt
@@ -137,4 +173,4 @@ PASS: alarm deleted
 --- final state
 screenshot: artifacts/15-final.png
 
-RESULT: FAIL (3)
+RESULT: FAIL (6)
