@@ -58,7 +58,7 @@ close_keyboard() {
 
 type_into() {
   local pos
-  if ! pos=$(python3 scripts/ui.py find "$1" "$UI_XML"); then
+  if ! pos=$(python3 scripts/ui.py find-input "$1" "$UI_XML"); then
     bad "field not on screen: $1"; return 1
   fi
   adb shell input tap $pos
