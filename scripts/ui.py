@@ -76,6 +76,16 @@ def main(argv):
                     return 0
         return 1
 
+    if mode == 'find-input':
+        needle = rest[0] if rest else ''
+        for node in nodes:
+            if 'EditText' in (node.get('class') or '') and any(needle in v for v in labels(node)):
+                pos = centre(node)
+                if pos:
+                    print(pos[0], pos[1])
+                    return 0
+        return 1
+
     if mode == 'checked':
         needle = rest[0] if rest else ''
         for node in nodes:
