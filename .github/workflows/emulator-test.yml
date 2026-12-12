@@ -32,7 +32,7 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p apk
-          tag="${APK_TAG:-monbeh-v3}"
+          tag="${APK_TAG:-monbeh-v4}"
           gh release download "$tag" --pattern '*.apk' --dir apk --clobber
           ls -l apk
 
