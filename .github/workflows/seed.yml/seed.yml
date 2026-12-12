@@ -1,0 +1,24 @@
+name: seed
+
+# One-off: expands source.zip into the repository and commits it.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  seed:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Expand the source archive
+        run: |
+          set -e
+          unzip -o source.zip -d .
+          rm -f source.zip
+          git config user.name "monbeh-seed"
+          git config user.email "seed@users.noreply.github.com"
+          git add -A
+          git commit -m "source: monbeh app, web page and emulator test" || true
+          git push
