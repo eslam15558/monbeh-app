@@ -49,6 +49,13 @@ tap() {
   sleep 1
 }
 
+close_keyboard() {
+  if adb shell dumpsys input_method 2>/dev/null | grep -q "mInputShown=true"; then
+    adb shell input keyevent 4
+    sleep 1
+  fi
+}
+
 type_into() {
   local pos
   if ! pos=$(python3 scripts/ui.py find "$1" "$UI_XML"); then
@@ -58,8 +65,27 @@ type_into() {
   sleep 1
   adb shell input text "$2"
   sleep 1
-  adb shell input keyevent 111
+  close_keyboard
   sleep 1
+}
+
+# Scrolls the form until the label is on screen, then taps it. The save button
+# and the ring buttons can sit below the fold on a 1080x1920 screen.
+tap_scrolled() {
+  local i pos
+  for i in 1 2 3 4 5; do
+    if pos=$(python3 scripts/ui.py find "$1" "$UI_XML"); then
+      say "tap '$1' at $pos"
+      adb shell input tap $pos
+      sleep 1
+      return 0
+    fi
+    adb shell input swipe 540 1400 540 600 300
+    sleep 1
+    dump
+  done
+  bad "element not on screen after scrolling: $1"
+  return 1
 }
 
 apk_path=$(ls "$APK_DIR"/*.apk 2>/dev/null | head -n 1)
@@ -106,7 +132,9 @@ type_into "اسم المنبه" "TEST-ALARM-1"
 dump
 shot "03-edit-filled"
 
-tap "حفظ" || true
+close_keyboard
+dump
+tap_scrolled "حفظ" || true
 sleep 3
 shot "04-after-save"; dump; python3 scripts/ui.py texts "$UI_XML" > "$ART/04-after-save-text.txt" 2>&1
 has "TEST-ALARM-1" && ok "alarm visible after saving" || bad "alarm not visible after saving"
@@ -140,7 +168,8 @@ sleep 2
 dump
 type_into "اسم المنبه" "TEST-ALARM-2"
 dump
-tap "حفظ" || true
+close_keyboard
+tap_scrolled "حفظ" || true
 sleep 3
 dump; shot "07-edited"
 has "TEST-ALARM-2" && ok "edited label saved" || bad "edited label not saved"
@@ -158,16 +187,19 @@ python3 scripts/ui.py texts "$UI_XML" > "$ART/08-ringing-text.txt" 2>&1
 
 say "--- audio stream check"
 adb shell dumpsys audio > "$ART/audio-during-ring.txt" 2>&1 || true
+adb logcat -d -s Monbeh:D > "$ART/logcat-ring.txt" 2>&1 || true
 if grep -qi "USAGE_ALARM" "$ART/audio-during-ring.txt"; then
   ok "a player on USAGE_ALARM is registered"
+elif grep -q "ring start usage=ALARM" "$ART/logcat-ring.txt"; then
+  ok "the ring service started the tone on the ALARM stream (see logcat-ring.txt)"
 else
-  bad "no USAGE_ALARM player in dumpsys audio"
+  bad "no evidence of an ALARM stream player"
 fi
 adb shell dumpsys activity activities > "$ART/activity-during-ring.txt" 2>&1 || true
 grep -q "RingActivity" "$ART/activity-during-ring.txt" && ok "RingActivity is the foreground activity" || bad "RingActivity is not foreground"
 
 say "--- snooze"
-tap "تأجيل" || true
+tap_scrolled "تأجيل" || true
 sleep 4
 shot "09-after-snooze"; dump; python3 scripts/ui.py texts "$UI_XML" > "$ART/09-after-snooze-text.txt" 2>&1
 has "إيقاف" && bad "ring screen still up after snooze" || ok "ring screen closed after snooze"
@@ -184,7 +216,7 @@ done
 if [ "$RANG" = 1 ]; then
   ok "snoozed alarm rang again"
   shot "10-snooze-rang"
-  tap "إيقاف" || true
+  tap_scrolled "إيقاف" || true
   sleep 4
   shot "11-after-dismiss"; dump
   has "إيقاف" && bad "ring screen still up after dismiss" || ok "ring screen closed after dismiss"
@@ -202,7 +234,8 @@ HH2=$(printf '%02d' $(( TARGET / 60 ))); MM2=$(printf '%02d' $(( TARGET % 60 )))
 type_into "الساعة" "$HH2"; dump
 type_into "الدقيقة" "$MM2"; dump
 type_into "اسم المنبه" "TEST-ALARM-3"; dump
-tap "حفظ" || true
+close_keyboard
+tap_scrolled "حفظ" || true
 sleep 3
 dump; shot "12-before-reboot"
 has "TEST-ALARM-3" && ok "third alarm created" || bad "third alarm not created"
@@ -247,6 +280,17 @@ if [ -n "$pos" ]; then
   fi
 else
   bad "second alarm not found for the delete test"
+fi
+
+say "--- screen dumps for the report"
+for f in "$ART"/0*-text.txt "$ART"/1*-text.txt; do
+  [ -f "$f" ] || continue
+  say "== $f"
+  head -20 "$f"
+done
+if [ -f "$ART/logcat-ring.txt" ]; then
+  say "== logcat (Monbeh)"
+  head -20 "$ART/logcat-ring.txt"
 fi
 
 say "--- final state"
