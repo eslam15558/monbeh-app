@@ -1,5 +1,5 @@
 المنبه بيرن
-14:29
-TEST-ALARM-1
+14:49
+TEST-ALARM-1TEST-ALARM-2
 تأجيل 5 دقائق
 إيقاف

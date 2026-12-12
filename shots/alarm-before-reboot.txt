@@ -18,21 +18,21 @@ Current Alarm Manager state:
   Small Battery Device: false
   Force all apps standby for small battery device: false
   Plugged In: true
-  Active uids: [u0a5 u0a16 u0a19 u0a30 u0a63 u0a66 u0a67]
-  Foreground uids: [u0a16 u0a19 u0a30 u0a63 u0a67]
-  Except-idle + user whitelist appids: [2000, 10005, 10006, 10011, 10032]
+  Active uids: [u0a6 u0a13 u0a20 u0a30 u0a65 u0a66 u0a67]
+  Foreground uids: [u0a13 u0a20 u0a30 u0a65 u0a67]
+  Except-idle + user whitelist appids: [2000, 10005, 10006, 10009, 10032]
   User whitelist appids: []
   Temp whitelist appids: []
   Exempted packages:
   
   Restricted packages:
   Stats:
-    UID_FG_STATE_CHANGED: count=43, total=0.4ms, avg=0.008ms, max calls/s=25 max dur/s=0.2ms max time=0.1ms
-    UID_ACTIVE_STATE_CHANGED: count=25, total=12.1ms, avg=0.486ms, max calls/s=6 max dur/s=9.8ms max time=9.7ms
+    UID_FG_STATE_CHANGED: count=39, total=0.8ms, avg=0.019ms, max calls/s=11 max dur/s=0.2ms max time=0.0ms
+    UID_ACTIVE_STATE_CHANGED: count=23, total=5.8ms, avg=0.254ms, max calls/s=13 max dur/s=5.6ms max time=5.2ms
     RUN_ANY_CHANGED: count=0, total=0.0ms, avg=0.000ms, max calls/s=0 max dur/s=0.0ms max time=0.0ms
     ALL_UNWHITELISTED: count=0, total=0.0ms, avg=0.000ms, max calls/s=0 max dur/s=0.0ms max time=0.0ms
     ALL_WHITELIST_CHANGED: count=0, total=0.0ms, avg=0.000ms, max calls/s=0 max dur/s=0.0ms max time=0.0ms
-    TEMP_WHITELIST_CHANGED: count=2, total=0.0ms, avg=0.023ms, max calls/s=1 max dur/s=0.0ms max time=0.0ms
+    TEMP_WHITELIST_CHANGED: count=2, total=0.1ms, avg=0.033ms, max calls/s=1 max dur/s=0.0ms max time=0.0ms
     EXEMPT_CHANGED: count=0, total=0.0ms, avg=0.000ms, max calls/s=0 max dur/s=0.0ms max time=0.0ms
     FORCE_ALL_CHANGED: count=0, total=0.0ms, avg=0.000ms, max calls/s=0 max dur/s=0.0ms max time=0.0ms
     FORCE_APP_STANDBY_FEATURE_FLAG_CHANGED: count=0, total=0.0ms, avg=0.000ms, max calls/s=0 max dur/s=0.0ms max time=0.0ms
@@ -41,171 +41,153 @@ Current Alarm Manager state:
 
   App Standby Parole: true
 
-  nowRTC=1797085995707=2026-12-12 14:33:15.707 nowELAPSED=395882
-  mLastTimeChangeClockTime=1797085616474=2026-12-12 14:26:56.474
-  mLastTimeChangeRealtime=16651
-  mLastTickIssued=2026-12-12 14:33:00.003
-  mLastTickReceived=2026-12-12 14:33:00.003
-  mLastTickSet=2026-12-12 14:33:00.003
-  mLastTickAdded=2026-12-12 14:33:10.621
-  mLastTickRemoved=2026-12-12 14:26:56.474
+  nowRTC=1797087198326=2026-12-12 14:53:18.326 nowELAPSED=363511
+  mLastTimeChangeClockTime=1797086865560=2026-12-12 14:47:45.560
+  mLastTimeChangeRealtime=30745
+  mLastTickIssued=2026-12-12 14:53:00.000
+  mLastTickReceived=2026-12-12 14:53:00.000
+  mLastTickSet=2026-12-12 14:53:00.000
+  mLastTickAdded=2026-12-12 14:53:13.318
+  mLastTickRemoved=2026-12-12 14:47:45.560
 
-  RuntimeStarted=2026-12-12 14:26:54.093
-  Runtime uptime (elapsed): +6m21s614ms
-  Runtime uptime (uptime): +6m21s614ms
+  RuntimeStarted=2026-12-12 14:47:42.968
+  Runtime uptime (elapsed): +5m35s358ms
+  Runtime uptime (uptime): +5m35s358ms
 
   Max wakeup delay: +15m0s0ms
-  Time since last dispatch: +15s704ms
-  Next non-wakeup delivery time: +6m35s882ms
-  Next non-wakeup alarm: +1s880ms = 397762 = 2026-12-12 14:33:17.587
-  Next wakeup alarm: +1m41s879ms = 497761 = 2026-12-12 14:34:57.586
-    set at -5s86ms
-  Last wakeup: -15s704ms = 380178
-  Last trigger: -15s704ms = 380178
+  Time since last dispatch: +12s359ms
+  Next non-wakeup delivery time: +6m3s511ms
+  Next non-wakeup alarm: +41s674ms = 405185 = 2026-12-12 14:54:00.000
+  Next wakeup alarm: +2m27s641ms = 511152 = 2026-12-12 14:55:45.967
+    set at -5s7ms
+  Last wakeup: -12s359ms = 351152
+  Last trigger: -12s359ms = 351152
   Num time change events: 1
 
   Next alarm clock information: 
 
-  Pending alarm batches: 19
-Batch{9a74dee num=1 start=397762 end=442762 flgs=0x8}:
-    ELAPSED #0: Alarm{a0ee28f type 3 when 397762 com.android.phone}
-      tag=*alarm*:com.android.internal.telephony.data-stall
-      type=3 expectedWhenElapsed=+1s880ms expectedMaxWhenElapsed=+46s880ms whenElapsed=+1s880ms maxWhenElapsed=+46s880ms when=+1s880ms
-      window=+45s0ms repeatInterval=0 count=0 flags=0x8
-      operation=PendingIntent{af8391c: PendingIntentRecord{908ed66 com.android.phone broadcastIntent}}
-Batch{4bf0925 num=1 start=440175 end=440175 flgs=0x1}:
-    ELAPSED #0: Alarm{1be5afa type 3 when 440175 android}
+  Pending alarm batches: 16
+Batch{9812f77 num=1 start=405185 end=405185 flgs=0x1}:
+    ELAPSED #0: Alarm{581a7e4 type 3 when 405185 android}
       tag=*alarm*:android.intent.action.TIME_TICK
-      type=3 expectedWhenElapsed=+44s293ms expectedMaxWhenElapsed=+44s293ms whenElapsed=+44s293ms maxWhenElapsed=+44s293ms when=+44s293ms
+      type=3 expectedWhenElapsed=+41s674ms expectedMaxWhenElapsed=+41s674ms whenElapsed=+41s674ms maxWhenElapsed=+41s674ms when=+41s674ms
       window=0 repeatInterval=0 count=0 flags=0x1
-      operation=PendingIntent{378e8fd: PendingIntentRecord{22679f2 android broadcastIntent}}
-Batch{52118ab num=1 start=497761 end=617761 flgs=0x8}:
-    ELAPSED_WAKEUP #0: Alarm{3ddcb08 type 2 when 497761 android}
+      operation=PendingIntent{d23887: PendingIntentRecord{62563b4 android broadcastIntent}}
+Batch{7b4244d num=1 start=411154 end=456154 flgs=0x8}:
+    ELAPSED #0: Alarm{b511b02 type 3 when 411154 com.android.phone}
+      tag=*alarm*:com.android.internal.telephony.data-stall
+      type=3 expectedWhenElapsed=+47s643ms expectedMaxWhenElapsed=+1m32s643ms whenElapsed=+47s643ms maxWhenElapsed=+1m32s643ms when=+47s643ms
+      window=+45s0ms repeatInterval=0 count=0 flags=0x8
+      operation=PendingIntent{d4f4c13: PendingIntentRecord{c0f429e com.android.phone broadcastIntent}}
+Batch{da35e50 num=1 start=511152 end=631152 flgs=0x8}:
+    ELAPSED_WAKEUP #0: Alarm{72bb849 type 2 when 511152 android}
       tag=*walarm*:WifiConnectivityManager Schedule Periodic Scan Timer
-      type=2 expectedWhenElapsed=+1m41s879ms expectedMaxWhenElapsed=+3m41s879ms whenElapsed=+1m41s879ms maxWhenElapsed=+3m41s879ms when=+1m41s879ms
+      type=2 expectedWhenElapsed=+2m27s641ms expectedMaxWhenElapsed=+4m27s641ms whenElapsed=+2m27s641ms maxWhenElapsed=+4m27s641ms when=+2m27s641ms
       window=+2m0s0ms repeatInterval=0 count=0 flags=0x8
       operation=null
-      listener=android.app.AlarmManager$ListenerWrapper@97c12a1
-Batch{1072cc6 num=1 start=660000 end=660000 flgs=0x9}:
-    ELAPSED #0: Alarm{a23aec0 type 3 when 660000 android}
+      listener=android.app.AlarmManager$ListenerWrapper@139e54e
+Batch{1d8966f num=1 start=660000 end=660000 flgs=0x9}:
+    ELAPSED #0: Alarm{82d754c type 3 when 660000 android}
       tag=*alarm*:*job.heartbeat*
-      type=3 expectedWhenElapsed=+4m24s118ms expectedMaxWhenElapsed=+4m24s118ms whenElapsed=+4m24s118ms maxWhenElapsed=+4m24s118ms when=+4m24s118ms
+      type=3 expectedWhenElapsed=+4m56s489ms expectedMaxWhenElapsed=+4m56s489ms whenElapsed=+4m56s489ms maxWhenElapsed=+4m56s489ms when=+4m56s489ms
       window=0 repeatInterval=0 count=0 flags=0x9
       operation=null
-      listener=android.app.AlarmManager$ListenerWrapper@8f017f9
-Batch{6d69487 num=1 start=860174 end=860174 flgs=0x5}:
-    RTC_WAKEUP #0: Alarm{2088fb4 type 0 when 1797086460000 com.eslam.monbeh}
-      tag=*walarm*:com.eslam.monbeh.action.FIRE
-      type=0 expectedWhenElapsed=+7m44s292ms expectedMaxWhenElapsed=+7m44s292ms whenElapsed=+7m44s292ms maxWhenElapsed=+7m44s292ms when=2026-12-12 14:41:00.000
-      window=0 repeatInterval=0 count=0 flags=0x5
-      operation=PendingIntent{2a637dd: PendingIntentRecord{8113ab5 com.eslam.monbeh broadcastIntent}}
-Batch{7b94f52 num=2 start=1815873 end=2116417 flgs=0x8}:
-    ELAPSED #1: Alarm{c80cbb type 3 when 1815873 android}
+      listener=android.app.AlarmManager$ListenerWrapper@9e04995
+Batch{fe80f7c num=2 start=1829744 end=2130297 flgs=0x8}:
+    ELAPSED #1: Alarm{767e69b type 3 when 1829744 android}
       tag=*alarm*:com.android.server.action.NETWORK_STATS_POLL
-      type=3 expectedWhenElapsed=+23m39s991ms expectedMaxWhenElapsed=+46m9s991ms whenElapsed=+23m39s991ms maxWhenElapsed=+46m9s991ms when=+23m39s991ms
+      type=3 expectedWhenElapsed=+24m26s233ms expectedMaxWhenElapsed=+46m56s233ms whenElapsed=+24m26s233ms maxWhenElapsed=+46m56s233ms when=+24m26s233ms
       window=+22m30s0ms repeatInterval=1800000 count=0 flags=0x8
-      operation=PendingIntent{cb095d8: PendingIntentRecord{1e7cd31 android broadcastIntent}}
-    ELAPSED_WAKEUP #0: Alarm{51d7c16 type 2 when 1216417 android}
+      operation=PendingIntent{6629a38: PendingIntentRecord{248ea11 android broadcastIntent}}
+    ELAPSED_WAKEUP #0: Alarm{a830776 type 2 when 1230297 android}
       tag=*walarm*:WifiConnectivityManager Schedule Watchdog Timer
-      type=2 expectedWhenElapsed=+13m40s535ms expectedMaxWhenElapsed=+28m40s535ms whenElapsed=+13m40s535ms maxWhenElapsed=+28m40s535ms when=+13m40s535ms
+      type=2 expectedWhenElapsed=+14m26s786ms expectedMaxWhenElapsed=+29m26s786ms whenElapsed=+14m26s786ms maxWhenElapsed=+29m26s786ms when=+14m26s786ms
       window=+15m0s0ms repeatInterval=0 count=0 flags=0x8
       operation=null
-      listener=android.app.AlarmManager$ListenerWrapper@860b997
-Batch{b7df223 num=1 start=1940175 end=1940175 flgs=0x5}:
-    RTC_WAKEUP #0: Alarm{e78f320 type 0 when 1797087540000 com.eslam.monbeh}
+      listener=android.app.AlarmManager$ListenerWrapper@1545177
+Batch{6e9005 num=1 start=2685186 end=2685186 flgs=0x5}:
+    RTC_WAKEUP #0: Alarm{7d3085a type 0 when 1797089520000 com.eslam.monbeh}
       tag=*walarm*:com.eslam.monbeh.action.FIRE
-      type=0 expectedWhenElapsed=+25m44s293ms expectedMaxWhenElapsed=+25m44s293ms whenElapsed=+25m44s293ms maxWhenElapsed=+25m44s293ms when=2026-12-12 14:59:00.000
+      type=0 expectedWhenElapsed=+38m41s675ms expectedMaxWhenElapsed=+38m41s675ms whenElapsed=+38m41s675ms maxWhenElapsed=+38m41s675ms when=2026-12-12 15:32:00.000
       window=0 repeatInterval=0 count=0 flags=0x5
-      operation=PendingIntent{e5374d9: PendingIntentRecord{c6d5833 com.eslam.monbeh broadcastIntent}}
-Batch{ff90e9e num=1 start=2720175 end=2720175 flgs=0x5}:
-    RTC_WAKEUP #0: Alarm{bb38d7f type 0 when 1797088320000 com.eslam.monbeh}
-      tag=*walarm*:com.eslam.monbeh.action.FIRE
-      type=0 expectedWhenElapsed=+38m44s293ms expectedMaxWhenElapsed=+38m44s293ms whenElapsed=+38m44s293ms maxWhenElapsed=+38m44s293ms when=2026-12-12 15:12:00.000
-      window=0 repeatInterval=0 count=0 flags=0x5
-      operation=PendingIntent{fca214c: PendingIntentRecord{bfd8595 com.eslam.monbeh broadcastIntent}}
-Batch{fe376aa num=2 start=21600000 end=25412647}:
-    ELAPSED_WAKEUP #1: Alarm{a09f169 type 2 when 21600000 com.android.providers.calendar}
+      operation=PendingIntent{1022a8b: PendingIntentRecord{964a768 com.eslam.monbeh broadcastIntent}}
+Batch{d4d2781 num=2 start=21600000 end=25753659}:
+    ELAPSED_WAKEUP #1: Alarm{3c1164d type 2 when 21600000 com.android.providers.calendar}
       tag=*walarm*:com.android.providers.calendar.intent.CalendarProvider2
-      type=2 expectedWhenElapsed=+5h53m24s118ms expectedMaxWhenElapsed=+10h23m24s118ms whenElapsed=+5h53m24s118ms maxWhenElapsed=+10h23m24s118ms when=+5h53m24s118ms
+      type=2 expectedWhenElapsed=+5h53m56s489ms expectedMaxWhenElapsed=+10h23m56s489ms whenElapsed=+5h53m56s489ms maxWhenElapsed=+10h23m56s489ms when=+5h53m56s489ms
       window=+4h30m0s0ms repeatInterval=21600000 count=0 flags=0x0
-      operation=PendingIntent{dfff7ee: PendingIntentRecord{39b448f com.android.providers.calendar broadcastIntent}}
-    ELAPSED_WAKEUP #0: Alarm{d99f31c type 2 when 14563411 android}
+      operation=PendingIntent{a902502: PendingIntentRecord{c328e13 com.android.providers.calendar broadcastIntent}}
+    ELAPSED_WAKEUP #0: Alarm{e827850 type 2 when 14764014 android}
       tag=*walarm*:*job.delay*
-      type=2 expectedWhenElapsed=+3h56m7s529ms expectedMaxWhenElapsed=+6h56m56s765ms whenElapsed=+3h56m7s529ms maxWhenElapsed=+6h56m56s765ms when=+3h56m7s529ms
-      window=+3h0m49s236ms repeatInterval=0 count=0 flags=0x0
+      type=2 expectedWhenElapsed=+4h0m0s503ms expectedMaxWhenElapsed=+7h3m10s148ms whenElapsed=+4h0m0s503ms maxWhenElapsed=+7h3m10s148ms when=+4h0m0s503ms
+      window=+3h3m9s645ms repeatInterval=0 count=0 flags=0x0
       operation=null
-      listener=android.app.AlarmManager$ListenerWrapper@6473b25
-Batch{37d829b num=1 start=27200175 end=27200175 flgs=0x9}:
-    RTC_WAKEUP #0: Alarm{8119aab type 0 when 1797112800000 android}
+      listener=android.app.AlarmManager$ListenerWrapper@c15ca49
+Batch{aa95026 num=1 start=25965185 end=25965185 flgs=0x9}:
+    RTC_WAKEUP #0: Alarm{8adf86f type 0 when 1797112800000 android}
       tag=*walarm*:ScheduleConditionProvider.EVALUATE
-      type=0 expectedWhenElapsed=+7h26m44s296ms expectedMaxWhenElapsed=+7h26m44s296ms whenElapsed=+7h26m44s293ms maxWhenElapsed=+7h26m44s293ms when=2026-12-12 22:00:00.000
+      type=0 expectedWhenElapsed=+7h6m41s675ms expectedMaxWhenElapsed=+7h6m41s675ms whenElapsed=+7h6m41s674ms maxWhenElapsed=+7h6m41s674ms when=2026-12-12 22:00:00.000
       window=0 repeatInterval=0 count=0 flags=0x9
-      operation=PendingIntent{7e12508: PendingIntentRecord{5564a1 android broadcastIntent}}
-Batch{91e0638 num=1 start=34400175 end=34400175 flgs=0x1}:
-    RTC #0: Alarm{a91d952 type 1 when 1797120000000 android}
-      tag=*alarm*:android.intent.action.DATE_CHANGED
-      type=1 expectedWhenElapsed=+9h26m44s295ms expectedMaxWhenElapsed=+9h26m44s295ms whenElapsed=+9h26m44s293ms maxWhenElapsed=+9h26m44s293ms when=2026-12-13 00:00:00.000
-      window=0 repeatInterval=0 count=0 flags=0x1
-      operation=PendingIntent{7bcb423: PendingIntentRecord{4d8d20 android broadcastIntent}}
-Batch{efde611 num=1 start=34400175 end=34400175 flgs=0x9}:
-    RTC #0: Alarm{54d3687 type 1 when 1797120000000 android}
+      operation=PendingIntent{89ec97c: PendingIntentRecord{ee7c205 android broadcastIntent}}
+Batch{3e6e467 num=1 start=33165185 end=33165185 flgs=0x9}:
+    RTC #0: Alarm{fc68667 type 1 when 1797120000000 android}
       tag=*alarm*:GraphicsStatsService
-      type=1 expectedWhenElapsed=+9h26m44s118ms expectedMaxWhenElapsed=+9h26m44s118ms whenElapsed=+9h26m44s293ms maxWhenElapsed=+9h26m44s293ms when=2026-12-13 00:00:00.000
+      type=1 expectedWhenElapsed=+9h6m42s489ms expectedMaxWhenElapsed=+9h6m42s489ms whenElapsed=+9h6m41s674ms maxWhenElapsed=+9h6m41s674ms when=2026-12-13 00:00:00.000
       window=0 repeatInterval=0 count=0 flags=0x9
       operation=null
-      listener=android.app.AlarmManager$ListenerWrapper@be789b4
-Batch{5a5376 num=1 start=43215809 end=75554345}:
-    ELAPSED_WAKEUP #0: Alarm{8d0389e type 2 when 43215809 android}
+      listener=android.app.AlarmManager$ListenerWrapper@f24cc14
+Batch{190d214 num=1 start=33165185 end=33165185 flgs=0x1}:
+    RTC #0: Alarm{ccbac8b type 1 when 1797120000000 android}
+      tag=*alarm*:android.intent.action.DATE_CHANGED
+      type=1 expectedWhenElapsed=+9h6m41s674ms expectedMaxWhenElapsed=+9h6m41s674ms whenElapsed=+9h6m41s674ms maxWhenElapsed=+9h6m41s674ms when=2026-12-13 00:00:00.000
+      window=0 repeatInterval=0 count=0 flags=0x1
+      operation=PendingIntent{fcd0168: PendingIntentRecord{f277981 android broadcastIntent}}
+Batch{a23babd num=1 start=43229688 end=75568590}:
+    ELAPSED_WAKEUP #0: Alarm{95fd2b2 type 2 when 43229688 android}
       tag=*walarm*:*job.deadline*
-      type=2 expectedWhenElapsed=+11h53m39s927ms expectedMaxWhenElapsed=+20h52m38s463ms whenElapsed=+11h53m39s927ms maxWhenElapsed=+20h52m38s463ms when=+11h53m39s927ms
-      window=+8h58m58s536ms repeatInterval=0 count=0 flags=0x0
+      type=2 expectedWhenElapsed=+11h54m26s177ms expectedMaxWhenElapsed=+20h53m25s79ms whenElapsed=+11h54m26s177ms maxWhenElapsed=+20h53m25s79ms when=+11h54m26s177ms
+      window=+8h58m58s902ms repeatInterval=0 count=0 flags=0x0
       operation=null
-      listener=android.app.AlarmManager$ListenerWrapper@a1c6f7f
-Batch{f27ad77 num=1 start=85760175 end=85760175 flgs=0x5}:
-    RTC_WAKEUP #0: Alarm{bc94de4 type 0 when 1797171360000 com.eslam.monbeh}
-      tag=*walarm*:com.eslam.monbeh.action.FIRE
-      type=0 expectedWhenElapsed=+23h42m44s293ms expectedMaxWhenElapsed=+23h42m44s293ms whenElapsed=+23h42m44s293ms maxWhenElapsed=+23h42m44s293ms when=2026-12-13 14:16:00.000
-      window=0 repeatInterval=0 count=0 flags=0x5
-      operation=PendingIntent{cc9d24d: PendingIntentRecord{c92849b com.eslam.monbeh broadcastIntent}}
-Batch{4903102 num=1 start=86416649 end=86416649 flgs=0x9}:
-    RTC_WAKEUP #0: Alarm{fcfb811 type 0 when 1797172016474 android}
+      listener=android.app.AlarmManager$ListenerWrapper@7ab2203
+Batch{f4a48b2 num=1 start=86430764 end=86430764 flgs=0x9}:
+    RTC_WAKEUP #0: Alarm{768d7b9 type 0 when 1797173265579 android}
       tag=*walarm*:EventConditionProvider.EVALUATE
-      type=0 expectedWhenElapsed=+23h53m40s770ms expectedMaxWhenElapsed=+23h53m40s770ms whenElapsed=+23h53m40s767ms maxWhenElapsed=+23h53m40s767ms when=2026-12-13 14:26:56.474
+      type=0 expectedWhenElapsed=+23h54m27s253ms expectedMaxWhenElapsed=+23h54m27s253ms whenElapsed=+23h54m27s253ms maxWhenElapsed=+23h54m27s253ms when=2026-12-13 14:47:45.579
       window=0 repeatInterval=0 count=0 flags=0x9
-      operation=PendingIntent{3acbd76: PendingIntentRecord{18acf77 android broadcastIntent}}
-Batch{9dfaa13 num=1 start=86421635 end=151221635 flgs=0x8}:
-    ELAPSED #0: Alarm{de6c44d type 3 when 86421635 android}
+      operation=PendingIntent{b7467fe: PendingIntentRecord{4b3db5f android broadcastIntent}}
+Batch{736003 num=1 start=86435084 end=151235084 flgs=0x8}:
+    ELAPSED #0: Alarm{3b63675 type 3 when 86435084 android}
       tag=*alarm*:com.android.server.NetworkTimeUpdateService.action.POLL
-      type=3 expectedWhenElapsed=+23h53m45s753ms expectedMaxWhenElapsed=+1d17h53m45s753ms whenElapsed=+23h53m45s753ms maxWhenElapsed=+1d17h53m45s753ms when=+23h53m45s753ms
+      type=3 expectedWhenElapsed=+23h54m31s573ms expectedMaxWhenElapsed=+1d17h54m31s573ms whenElapsed=+23h54m31s573ms maxWhenElapsed=+1d17h54m31s573ms when=+23h54m31s573ms
       window=+18h0m0s0ms repeatInterval=0 count=0 flags=0x8
-      operation=PendingIntent{b9f3b02: PendingIntentRecord{c52ec13 android broadcastIntent}}
-Batch{7bf6450 num=1 start=738263061542 end=738263061542 flgs=0x9}:
-    ELAPSED_WAKEUP #0: Alarm{de85849 type 2 when 738263061542 android}
+      operation=PendingIntent{cab060a: PendingIntentRecord{664ce7b android broadcastIntent}}
+Batch{db2fb80 num=1 start=738263074957 end=738263074957 flgs=0x9}:
+    ELAPSED_WAKEUP #0: Alarm{740c4f1 type 2 when 738263074957 android}
       tag=*walarm*:DhcpClient.wlan0.RENEW
-      type=2 expectedWhenElapsed=+8544d16h57m45s660ms expectedMaxWhenElapsed=+8544d16h57m45s660ms whenElapsed=+8544d16h57m45s660ms maxWhenElapsed=+8544d16h57m45s660ms when=+8544d16h57m45s660ms
+      type=2 expectedWhenElapsed=+8544d16h58m31s446ms expectedMaxWhenElapsed=+8544d16h58m31s446ms whenElapsed=+8544d16h58m31s446ms maxWhenElapsed=+8544d16h58m31s446ms when=+8544d16h58m31s446ms
       window=0 repeatInterval=0 count=0 flags=0x9
       operation=null
-      listener=android.app.AlarmManager$ListenerWrapper@84a054e
-Batch{2ee4649 num=1 start=1291960341541 end=1291960341541 flgs=0x9}:
-    ELAPSED_WAKEUP #0: Alarm{8c52f7c type 2 when 1291960341541 android}
+      listener=android.app.AlarmManager$ListenerWrapper@5fb78d6
+Batch{2d645b9 num=1 start=1291960354956 end=1291960354956 flgs=0x9}:
+    ELAPSED_WAKEUP #0: Alarm{21d6244 type 2 when 1291960354956 android}
       tag=*walarm*:DhcpClient.wlan0.REBIND
-      type=2 expectedWhenElapsed=+14953d5h45m45s659ms expectedMaxWhenElapsed=+14953d5h45m45s659ms whenElapsed=+14953d5h45m45s659ms maxWhenElapsed=+14953d5h45m45s659ms when=+14953d5h45m45s659ms
+      type=2 expectedWhenElapsed=+14953d5h46m31s445ms expectedMaxWhenElapsed=+14953d5h46m31s445ms whenElapsed=+14953d5h46m31s445ms maxWhenElapsed=+14953d5h46m31s445ms when=+14953d5h46m31s445ms
       window=0 repeatInterval=0 count=0 flags=0x9
       operation=null
-      listener=android.app.AlarmManager$ListenerWrapper@6553005
-Batch{e545b4e num=1 start=1476526101541 end=1476526101541 flgs=0x9}:
-    ELAPSED_WAKEUP #0: Alarm{8d9ca8b type 2 when 1476526101541 android}
+      listener=android.app.AlarmManager$ListenerWrapper@f0bbf2d
+Batch{4903dfe num=1 start=1476526114956 end=1476526114956 flgs=0x9}:
+    ELAPSED_WAKEUP #0: Alarm{52891f3 type 2 when 1476526114956 android}
       tag=*walarm*:DhcpClient.wlan0.EXPIRY
-      type=2 expectedWhenElapsed=+17089d10h1m45s659ms expectedMaxWhenElapsed=+17089d10h1m45s659ms whenElapsed=+17089d10h1m45s659ms maxWhenElapsed=+17089d10h1m45s659ms when=+17089d10h1m45s659ms
+      type=2 expectedWhenElapsed=+17089d10h2m31s445ms expectedMaxWhenElapsed=+17089d10h2m31s445ms whenElapsed=+17089d10h2m31s445ms maxWhenElapsed=+17089d10h2m31s445ms when=+17089d10h2m31s445ms
       window=0 repeatInterval=0 count=0 flags=0x9
       operation=null
-      listener=android.app.AlarmManager$ListenerWrapper@2f3c768
+      listener=android.app.AlarmManager$ListenerWrapper@3b05eb0
 
   Pending user blocked background alarms: 
     none
   mLastAlarmDeliveredForPackage:
-    Package com.android.providers.calendar, User 0:-5m40s683ms
-    Package com.eslam.monbeh, User 0:-4m15s707ms
+    Package com.android.providers.calendar, User 0:-4m54s375ms
+    Package com.eslam.monbeh, User 0:-4m14s514ms
 
 
   Past-due non-wakeup alarms: (none)
@@ -213,63 +195,63 @@ Batch{e545b4e num=1 start=1476526101541 end=1476526101541 flgs=0x9}:
     Max delay time: 0, max non-interactive time: 0
 
   Broadcast ref count: 0
-  PendingIntent send count: 16
-  PendingIntent finish count: 16
-  Listener send count: 14
-  Listener finish count: 14
+  PendingIntent send count: 14
+  PendingIntent finish count: 14
+  Listener send count: 13
+  Listener finish count: 13
 
   Last allow while idle dispatch times:
-    UID u0a67: -4m15s707ms  Next allowed:-4m10s707ms (+5s0ms)
-  mUseAllowWhileIdleShortTime: [u0a5 u0a8 u0a10 u0a11 u0a12 u0a13 u0a16 u0a19 u0a21 u0a30 u0a53 u0a63 u0a66 u0a67 ]
+    UID u0a67: -4m14s514ms  Next allowed:-4m9s514ms (+5s0ms)
+  mUseAllowWhileIdleShortTime: [u0a6 u0a8 u0a9 u0a11 u0a12 u0a13 u0a16 u0a20 u0a22 u0a30 u0a54 u0a65 u0a66 u0a67 ]
 
   Top Alarms:
-    +1s383ms running, 0 wakeups, 8 alarms: 1000:android
-      *alarm*:android.intent.action.TIME_TICK
-    +336ms running, 6 wakeups, 6 alarms: 1000:android
+    +283ms running, 5 wakeups, 5 alarms: 1000:android
       *walarm*:*job.delay*
-    +234ms running, 0 wakeups, 1 alarms: 1000:android
+    +232ms running, 0 wakeups, 1 alarms: 1000:android
       *alarm*:com.android.server.action.NETWORK_STATS_POLL
-    +23ms running, 1 wakeups, 1 alarms: u0a67:com.eslam.monbeh
+    +56ms running, 1 wakeups, 1 alarms: u0a67:com.eslam.monbeh
       *walarm*:com.eslam.monbeh.action.FIRE
-    +14ms running, 2 wakeups, 2 alarms: u0a6:com.android.providers.calendar
+    +30ms running, 2 wakeups, 2 alarms: u0a5:com.android.providers.calendar
       *walarm*:com.android.providers.calendar.intent.CalendarProvider2
-    +9ms running, 5 wakeups, 5 alarms: 1000:android
+    +19ms running, 0 wakeups, 6 alarms: 1000:android
+      *alarm*:android.intent.action.TIME_TICK
+    +10ms running, 5 wakeups, 5 alarms: 1000:android
       *walarm*:WifiConnectivityManager Schedule Periodic Scan Timer
-    +5ms running, 0 wakeups, 4 alarms: 1001:com.android.phone
+    +7ms running, 0 wakeups, 4 alarms: 1001:com.android.phone
       *alarm*:com.android.internal.telephony.data-stall
-    +4ms running, 1 wakeups, 1 alarms: 1000:android
+    +3ms running, 1 wakeups, 1 alarms: 1000:android
       *walarm*:WriteBufferAlarm
-    +2ms running, 1 wakeups, 1 alarms: 1000:android
-      *walarm*:*job.deadline*
-    +2ms running, 1 wakeups, 1 alarms: 1000:android
+    +3ms running, 1 wakeups, 1 alarms: 1000:android
       *walarm*:NETWORK_LINGER_COMPLETE.100
+    +1ms running, 1 wakeups, 1 alarms: 1000:android
+      *walarm*:*job.deadline*
  
   Alarm Stats:
-  1000:android +1s728ms running, 14 wakeups:
-    +1s383ms 0 wakes 8 alarms, last -15s704ms:
-      *alarm*:android.intent.action.TIME_TICK
-    +336ms 6 wakes 6 alarms, last -4m58s121ms:
+  1000:android +313ms running, 13 wakeups:
+    +283ms 5 wakes 5 alarms, last -4m12s359ms:
       *walarm*:*job.delay*
-    +234ms 0 wakes 1 alarms, last -6m19s988ms:
+    +232ms 0 wakes 1 alarms, last -5m33s742ms:
       *alarm*:com.android.server.action.NETWORK_STATS_POLL
-    +9ms 5 wakes 5 alarms, last -58s121ms:
+    +19ms 0 wakes 6 alarms, last -18s326ms:
+      *alarm*:android.intent.action.TIME_TICK
+    +10ms 5 wakes 5 alarms, last -12s359ms:
       *walarm*:WifiConnectivityManager Schedule Periodic Scan Timer
-    +4ms 1 wakes 1 alarms, last -5m58s125ms:
-      *walarm*:WriteBufferAlarm
-    +2ms 1 wakes 1 alarms, last -5m44s255ms:
+    +3ms 1 wakes 1 alarms, last -4m58s446ms:
       *walarm*:NETWORK_LINGER_COMPLETE.100
-    +2ms 1 wakes 1 alarms, last -4m58s121ms:
+    +3ms 1 wakes 1 alarms, last -5m12s363ms:
+      *walarm*:WriteBufferAlarm
+    +1ms 1 wakes 1 alarms, last -4m12s359ms:
       *walarm*:*job.deadline*
-  1001:com.android.phone +5ms running, 0 wakeups:
-    +5ms 0 wakes 4 alarms, last -58s121ms:
+  1001:com.android.phone +7ms running, 0 wakeups:
+    +7ms 0 wakes 4 alarms, last -12s359ms:
       *alarm*:com.android.internal.telephony.data-stall
-  u0a6:com.android.providers.calendar +14ms running, 2 wakeups:
-    +14ms 2 wakes 2 alarms, last -5m40s683ms:
+  u0a5:com.android.providers.calendar +30ms running, 2 wakeups:
+    +30ms 2 wakes 2 alarms, last -4m54s375ms:
       *walarm*:com.android.providers.calendar.intent.CalendarProvider2
-  u0a67:com.eslam.monbeh +23ms running, 1 wakeups:
-    +23ms 1 wakes 1 alarms, last -4m15s707ms:
+  u0a67:com.eslam.monbeh +56ms running, 1 wakeups:
+    +56ms 1 wakes 1 alarms, last -4m14s514ms:
       *walarm*:com.eslam.monbeh.action.FIRE
 
   Stats:
-    REBATCH_ALL_ALARMS: count=97, total=2.5ms, avg=0.026ms, max calls/s=13 max dur/s=0.5ms max time=0.2ms
-    REORDER_ALARMS_FOR_STANDBY: count=23, total=0.2ms, avg=0.008ms, max calls/s=5 max dur/s=0.0ms max time=0.0ms
+    REBATCH_ALL_ALARMS: count=37, total=8.0ms, avg=0.215ms, max calls/s=11 max dur/s=2.0ms max time=1.5ms
+    REORDER_ALARMS_FOR_STANDBY: count=21, total=0.4ms, avg=0.018ms, max calls/s=5 max dur/s=0.1ms max time=0.1ms
