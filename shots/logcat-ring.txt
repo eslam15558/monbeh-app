@@ -1,0 +1,5 @@
+--------- beginning of main
+--------- beginning of system
+--------- beginning of crash
+12-12 13:58:03.173  2933  2933 I Monbeh  : fire id=fcb0bf8c-2019-4c15-8f76-b01bf636521e snooze=false at=13:58
+12-12 13:58:03.244  2933  2933 I Monbeh  : ring start usage=ALARM tone=android.resource://com.eslam.monbeh/2131099648 volume=6

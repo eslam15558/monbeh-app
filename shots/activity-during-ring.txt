@@ -1,0 +1,194 @@
+ACTIVITY MANAGER ACTIVITIES (dumpsys activity activities)
+Display #0 (activities from top to bottom):
+
+  Stack #2: type=standard mode=fullscreen
+  isSleeping=false
+  mBounds=Rect(0, 0 - 0, 0)
+    Task id #7
+    mBounds=Rect(0, 0 - 0, 0)
+    mMinWidth=-1
+    mMinHeight=-1
+    mLastNonFullscreenBounds=null
+    * TaskRecord{9b59382 #7 A=com.eslam.monbeh.ring U=0 StackId=2 sz=1}
+      userId=0 effectiveUid=u0a67 mCallingUid=u0a67 mUserSetupComplete=true mCallingPackage=com.eslam.monbeh
+      affinity=com.eslam.monbeh.ring
+      intent={flg=0x14800000 cmp=com.eslam.monbeh/.RingActivity}
+      realActivity=com.eslam.monbeh/.RingActivity
+      autoRemoveRecents=false isPersistable=false numFullscreen=1 activityType=1
+      rootWasReset=false mNeverRelinquishIdentity=true mReuseTask=false mLockTaskAuth=LOCK_TASK_AUTH_PINNABLE
+      Activities=[ActivityRecord{6b7bb36 u0 com.eslam.monbeh/.RingActivity t7}]
+      askedCompatMode=false inRecents=true isAvailable=true
+      stackId=2
+      hasBeenVisible=true mResizeMode=RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION mSupportsPictureInPicture=false isResizeable=true lastActiveTime=136215 (inactive for 1s)
+      * Hist #0: ActivityRecord{6b7bb36 u0 com.eslam.monbeh/.RingActivity t7}
+          packageName=com.eslam.monbeh processName=com.eslam.monbeh
+          launchedFromUid=10067 launchedFromPackage=com.eslam.monbeh userId=0
+          app=ProcessRecord{dcd9a93 2933:com.eslam.monbeh/u0a67}
+          Intent { flg=0x14800000 cmp=com.eslam.monbeh/.RingActivity (has extras) }
+          frontOfTask=true task=TaskRecord{9b59382 #7 A=com.eslam.monbeh.ring U=0 StackId=2 sz=1}
+          taskAffinity=com.eslam.monbeh.ring
+          realActivity=com.eslam.monbeh/.RingActivity
+          baseDir=/data/app/com.eslam.monbeh-qE9ZQBLD9_Wtq2D2flvLbg==/base.apk
+          dataDir=/data/user/0/com.eslam.monbeh
+          stateNotNeeded=false componentSpecified=true mActivityType=standard
+          compat={420dpi} labelRes=0x7f070002 icon=0x7f050000 theme=0x7f080004
+          mLastReportedConfigurations:
+           mGlobalConfig={1.0 310mcc260mnc [en_US] ldltr sw411dp w411dp h659dp 420dpi nrml port finger -keyb/v/h -nav/h winConfig={ mBounds=Rect(0, 0 - 0, 0) mAppBounds=Rect(0, 0 - 1080, 1794) mWindowingMode=fullscreen mActivityType=undefined} s.7}
+           mOverrideConfig={1.0 310mcc260mnc [en_US] ldltr sw411dp w411dp h659dp 420dpi nrml port finger -keyb/v/h -nav/h winConfig={ mBounds=Rect(0, 0 - 1080, 1794) mAppBounds=Rect(0, 0 - 1080, 1794) mWindowingMode=fullscreen mActivityType=standard} s.7}
+          CurrentConfiguration={1.0 310mcc260mnc [en_US] ldltr sw411dp w411dp h659dp 420dpi nrml port finger -keyb/v/h -nav/h winConfig={ mBounds=Rect(0, 0 - 1080, 1794) mAppBounds=Rect(0, 0 - 1080, 1794) mWindowingMode=fullscreen mActivityType=standard} s.7}
+          taskDescription: label="null" icon=null iconResource=0 iconFilename=null primaryColor=ff212121
+           backgroundColor=ff303030
+           statusBarColor=ff0b1a2b
+           navigationBarColor=ff0b1a2b
+          launchFailed=false launchCount=1 lastLaunchTime=-1s969ms
+          haveState=false icicle=null
+          state=RESUMED stopped=false delayedResume=false finishing=false
+          keysPaused=false inHistory=true visible=true sleeping=false idle=true mStartingWindowState=STARTING_WINDOW_SHOWN
+          fullscreen=true noDisplay=false immersive=false launchMode=3
+          frozenBeforeDestroy=false forceNewConfig=false
+          mActivityType=standard
+          waitingVisible=false nowVisible=true lastVisibleTime=-1s546ms
+          resizeMode=RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION
+          mLastReportedMultiWindowMode=false mLastReportedPictureInPictureMode=false
+
+    Running activities (most recent first):
+      TaskRecord{9b59382 #7 A=com.eslam.monbeh.ring U=0 StackId=2 sz=1}
+        Run #0: ActivityRecord{6b7bb36 u0 com.eslam.monbeh/.RingActivity t7}
+
+    mResumedActivity: ActivityRecord{6b7bb36 u0 com.eslam.monbeh/.RingActivity t7}
+
+  Stack #1: type=standard mode=fullscreen
+  isSleeping=false
+  mBounds=Rect(0, 0 - 0, 0)
+
+    Task id #6
+    mBounds=Rect(0, 0 - 0, 0)
+    mMinWidth=-1
+    mMinHeight=-1
+    mLastNonFullscreenBounds=null
+    * TaskRecord{655cad0 #6 A=com.eslam.monbeh U=0 StackId=1 sz=1}
+      userId=0 effectiveUid=u0a67 mCallingUid=2000 mUserSetupComplete=true mCallingPackage=null
+      affinity=com.eslam.monbeh
+      intent={flg=0x10000000 cmp=com.eslam.monbeh/.MainActivity}
+      realActivity=com.eslam.monbeh/.MainActivity
+      autoRemoveRecents=false isPersistable=true numFullscreen=1 activityType=1
+      rootWasReset=false mNeverRelinquishIdentity=true mReuseTask=false mLockTaskAuth=LOCK_TASK_AUTH_PINNABLE
+      Activities=[ActivityRecord{2c94aa6 u0 com.eslam.monbeh/.MainActivity t6}]
+      askedCompatMode=false inRecents=true isAvailable=true
+      mRootProcess=ProcessRecord{dcd9a93 2933:com.eslam.monbeh/u0a67}
+      stackId=1
+      hasBeenVisible=true mResizeMode=RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION mSupportsPictureInPicture=false isResizeable=true lastActiveTime=135942 (inactive for 2s)
+      * Hist #0: ActivityRecord{2c94aa6 u0 com.eslam.monbeh/.MainActivity t6}
+          packageName=com.eslam.monbeh processName=com.eslam.monbeh
+          launchedFromUid=2000 launchedFromPackage=null userId=0
+          app=ProcessRecord{dcd9a93 2933:com.eslam.monbeh/u0a67}
+          Intent { flg=0x10000000 cmp=com.eslam.monbeh/.MainActivity }
+          frontOfTask=true task=TaskRecord{655cad0 #6 A=com.eslam.monbeh U=0 StackId=1 sz=1}
+          taskAffinity=com.eslam.monbeh
+          realActivity=com.eslam.monbeh/.MainActivity
+          baseDir=/data/app/com.eslam.monbeh-qE9ZQBLD9_Wtq2D2flvLbg==/base.apk
+          dataDir=/data/user/0/com.eslam.monbeh
+          stateNotNeeded=false componentSpecified=true mActivityType=standard
+          compat={420dpi} labelRes=0x7f070002 icon=0x7f050000 theme=0x7f080000
+          mLastReportedConfigurations:
+           mGlobalConfig={1.0 310mcc260mnc [en_US] ldltr sw411dp w411dp h659dp 420dpi nrml port finger -keyb/v/h -nav/h winConfig={ mBounds=Rect(0, 0 - 0, 0) mAppBounds=Rect(0, 0 - 1080, 1794) mWindowingMode=fullscreen mActivityType=undefined} s.7}
+           mOverrideConfig={1.0 310mcc260mnc [en_US] ldltr sw411dp w411dp h659dp 420dpi nrml port finger -keyb/v/h -nav/h winConfig={ mBounds=Rect(0, 0 - 1080, 1794) mAppBounds=Rect(0, 0 - 1080, 1794) mWindowingMode=fullscreen mActivityType=standard} s.7}
+          CurrentConfiguration={1.0 310mcc260mnc [en_US] ldltr sw411dp w411dp h659dp 420dpi nrml port finger -keyb/v/h -nav/h winConfig={ mBounds=Rect(0, 0 - 1080, 1794) mAppBounds=Rect(0, 0 - 1080, 1794) mWindowingMode=fullscreen mActivityType=standard} s.7}
+          taskDescription: label="null" icon=null iconResource=0 iconFilename=null primaryColor=ff0f2a4a
+           backgroundColor=fffafafa
+           statusBarColor=ff0f2a4a
+           navigationBarColor=fff6f3ec
+          launchFailed=false launchCount=0 lastLaunchTime=-1m37s361ms
+          haveState=true icicle=Bundle[mParcelledData.dataSize=1248]
+          state=STOPPED stopped=true delayedResume=false finishing=false
+          keysPaused=false inHistory=true visible=false sleeping=false idle=true mStartingWindowState=STARTING_WINDOW_REMOVED
+          fullscreen=true noDisplay=false immersive=false launchMode=1
+          frozenBeforeDestroy=false forceNewConfig=false
+          mActivityType=standard
+          waitingVisible=false nowVisible=false lastVisibleTime=-1m6s939ms
+          resizeMode=RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION
+          mLastReportedMultiWindowMode=false mLastReportedPictureInPictureMode=false
+
+    Running activities (most recent first):
+      TaskRecord{655cad0 #6 A=com.eslam.monbeh U=0 StackId=1 sz=1}
+        Run #0: ActivityRecord{2c94aa6 u0 com.eslam.monbeh/.MainActivity t6}
+
+    mLastPausedActivity: ActivityRecord{2c94aa6 u0 com.eslam.monbeh/.MainActivity t6}
+
+  Stack #0: type=home mode=fullscreen
+  isSleeping=false
+  mBounds=Rect(0, 0 - 0, 0)
+
+    Task id #5
+    mBounds=Rect(0, 0 - 0, 0)
+    mMinWidth=-1
+    mMinHeight=-1
+    mLastNonFullscreenBounds=null
+    * TaskRecord{332eac9 #5 I=com.android.launcher3/.Launcher U=0 StackId=0 sz=1}
+      userId=0 effectiveUid=u0a31 mCallingUid=0 mUserSetupComplete=true mCallingPackage=null
+      intent={act=android.intent.action.MAIN cat=[android.intent.category.HOME] flg=0x10000100 cmp=com.android.launcher3/.Launcher}
+      realActivity=com.android.launcher3/.Launcher
+      autoRemoveRecents=false isPersistable=true numFullscreen=1 activityType=2
+      rootWasReset=false mNeverRelinquishIdentity=true mReuseTask=false mLockTaskAuth=LOCK_TASK_AUTH_PINNABLE
+      Activities=[ActivityRecord{eb020ed u0 com.android.launcher3/.Launcher t5}]
+      askedCompatMode=false inRecents=true isAvailable=true
+      mRootProcess=ProcessRecord{ad65ce 2530:com.android.launcher3/u0a31}
+      stackId=0
+      hasBeenVisible=true mResizeMode=RESIZE_MODE_RESIZEABLE mSupportsPictureInPicture=false isResizeable=true lastActiveTime=40429 (inactive for 97s)
+      * Hist #0: ActivityRecord{eb020ed u0 com.android.launcher3/.Launcher t5}
+          packageName=com.android.launcher3 processName=com.android.launcher3
+          launchedFromUid=0 launchedFromPackage=null userId=0
+          app=ProcessRecord{ad65ce 2530:com.android.launcher3/u0a31}
+          Intent { act=android.intent.action.MAIN cat=[android.intent.category.HOME] flg=0x10000100 cmp=com.android.launcher3/.Launcher }
+          frontOfTask=true task=TaskRecord{332eac9 #5 I=com.android.launcher3/.Launcher U=0 StackId=0 sz=1}
+          taskAffinity=null
+          realActivity=com.android.launcher3/.Launcher
+          baseDir=/system/priv-app/Launcher3QuickStep/Launcher3QuickStep.apk
+          dataDir=/data/user/0/com.android.launcher3
+          stateNotNeeded=true componentSpecified=false mActivityType=home
+          compat={420dpi} labelRes=0x7f110035 icon=0x7f08001b theme=0x7f120002
+          mLastReportedConfigurations:
+           mGlobalConfig={1.0 310mcc260mnc [en_US] ldltr sw411dp w411dp h659dp 420dpi nrml port finger -keyb/v/h -nav/h winConfig={ mBounds=Rect(0, 0 - 0, 0) mAppBounds=Rect(0, 0 - 1080, 1794) mWindowingMode=fullscreen mActivityType=undefined} s.7}
+           mOverrideConfig={1.0 310mcc260mnc [en_US] ldltr sw411dp w411dp h659dp 420dpi nrml port finger -keyb/v/h -nav/h winConfig={ mBounds=Rect(0, 0 - 1080, 1794) mAppBounds=Rect(0, 0 - 1080, 1794) mWindowingMode=fullscreen mActivityType=home} s.7}
+          CurrentConfiguration={1.0 310mcc260mnc [en_US] ldltr sw411dp w411dp h659dp 420dpi nrml port finger -keyb/v/h -nav/h winConfig={ mBounds=Rect(0, 0 - 1080, 1794) mAppBounds=Rect(0, 0 - 1080, 1794) mWindowingMode=fullscreen mActivityType=home} s.7}
+          OverrideConfiguration={0.0 ?mcc?mnc ?localeList ?layoutDir ?swdp ?wdp ?hdp ?density ?lsize ?long ?ldr ?wideColorGamut ?orien ?uimode ?night ?touch ?keyb/?/? ?nav/? winConfig={ mBounds=Rect(0, 0 - 0, 0) mAppBounds=null mWindowingMode=undefined mActivityType=home}}
+          taskDescription: label="null" icon=null iconResource=0 iconFilename=null primaryColor=fff5f5f5
+           backgroundColor=fffafafa
+           statusBarColor=0
+           navigationBarColor=0
+          launchFailed=false launchCount=0 lastLaunchTime=-1m40s491ms
+          haveState=true icicle=Bundle[mParcelledData.dataSize=3892]
+          state=STOPPED stopped=true delayedResume=false finishing=false
+          keysPaused=false inHistory=true visible=false sleeping=false idle=true mStartingWindowState=STARTING_WINDOW_NOT_SHOWN
+          fullscreen=true noDisplay=false immersive=false launchMode=2
+          frozenBeforeDestroy=false forceNewConfig=false
+          mActivityType=home
+          waitingVisible=false nowVisible=false lastVisibleTime=-1m39s525ms
+          resizeMode=RESIZE_MODE_RESIZEABLE
+          mLastReportedMultiWindowMode=false mLastReportedPictureInPictureMode=false
+
+    Running activities (most recent first):
+      TaskRecord{332eac9 #5 I=com.android.launcher3/.Launcher U=0 StackId=0 sz=1}
+        Run #0: ActivityRecord{eb020ed u0 com.android.launcher3/.Launcher t5}
+
+    mLastPausedActivity: ActivityRecord{eb020ed u0 com.android.launcher3/.Launcher t5}
+
+  ResumedActivity: ActivityRecord{6b7bb36 u0 com.eslam.monbeh/.RingActivity t7}
+  mFocusedStack=ActivityStack{a2d4cef stackId=2 type=standard mode=fullscreen visible=true translucent=false, 1 tasks} mLastFocusedStack=ActivityStack{a2d4cef stackId=2 type=standard mode=fullscreen visible=true translucent=false, 1 tasks}
+  mCurTaskIdForUser={0=7}
+  mUserStackInFront={}
+  displayId=0 stacks=3
+   mHomeStack=ActivityStack{294c3fc stackId=0 type=home mode=fullscreen visible=false translucent=true, 1 tasks}
+  isHomeRecentsComponent=true  KeyguardController:
+    mKeyguardShowing=false
+    mAodShowing=false
+    mKeyguardGoingAway=false
+    mOccluded=true
+    mDismissingKeyguardActivity=ActivityRecord{6b7bb36 u0 com.eslam.monbeh/.RingActivity t7}
+    mDismissalRequested=false
+    mVisibilityTransactionDepth=0
+  LockTaskController
+    mLockTaskModeState=NONE
+    mLockTaskModeTasks=
+    mLockTaskPackages (userId:packages)=
+      u0:[]
